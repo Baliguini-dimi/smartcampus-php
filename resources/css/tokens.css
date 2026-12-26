@@ -1,0 +1,44 @@
+/* Single source for colours, type and spacing. Explained in DESIGN.md. */
+@theme {
+    --color-*: initial;
+    --color-navy: #0B2B4F;
+    --color-navy-light: #1A4A7A;
+    --color-navy-deep: #061A30;
+    --color-amber: #FFB347;
+    --color-ink: #1E293B;
+    --color-muted: #64748B;
+    --color-line: #CBD5E1;
+    --color-mist: #F1F5F9;
+    --color-white: #FFFFFF;
+    --color-transparent: transparent;
+    --color-current: currentColor;
+
+    /* States: for dots, bars and charts. Their text stays in ink. */
+    --color-bad: #EF4444;
+    --color-good: #22C55E;
+    --color-warn: #F59E0B;
+    --color-info: #3B82F6;
+
+    --font-title: 'Young Serif', Georgia, serif;
+    --font-text: 'Andika', 'Segoe UI', Verdana, sans-serif;
+
+    --radius-*: initial;
+    --radius-sm: 2px;
+    --radius-page: 1.75rem;
+    --radius-full: 9999px;
+    --shadow-*: initial;
+
+    --spacing-section: clamp(3.5rem, 9vw, 7rem);
+    --ease-chalk: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* A school may replace these two colours. */
+:root {
+    --brand: var(--color-navy);
+    --brand-accent: var(--color-amber);
+}
+
+@theme inline {
+    --color-brand: var(--brand);
+    --color-accent: var(--brand-accent);
+}
