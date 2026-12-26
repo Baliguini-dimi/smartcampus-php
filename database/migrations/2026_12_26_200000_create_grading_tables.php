@@ -23,6 +23,8 @@ return new class extends Migration
             $table->timestamp('submitted_at')->nullable();
             $table->timestamp('validated_at')->nullable();
             $table->timestamp('published_at')->nullable();
+            // Why the reviewer sent the marks back to the teacher.
+            $table->string('return_reason')->nullable();
             $table->index(['school_id', 'status']);
         });
 
