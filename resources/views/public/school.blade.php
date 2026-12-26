@@ -48,10 +48,10 @@
         <section class="py-section">
             <div class="frame grid items-center gap-10 md:grid-cols-2 lg:gap-16">
                 <div class="grid grid-cols-2 items-center gap-3 md:gap-5" data-enter>
-                    <div class="page-corner"><x-photo name="study" class="h-72 w-full md:h-[30rem]" alt="Étudiant devant un ordinateur portable, dans une salle de cours"><x-drawing.notebook class="block w-full" /></x-photo></div>
+                    <div class="page-corner"><x-photo name="study" class="h-44 w-full md:h-[30rem]" alt="Étudiant devant un ordinateur portable, dans une salle de cours"><x-drawing.notebook class="block w-full" /></x-photo></div>
                     <div class="space-y-3 md:space-y-5">
-                        <div class="page-corner"><x-photo name="campus" class="h-32 w-full md:h-56" alt="Immeuble à façade vitrée"><x-drawing.board class="block h-40 w-full bg-navy md:h-52" /></x-photo></div>
-                        <div class="page-corner"><x-photo name="talk" class="h-32 w-full md:h-56" alt="Exposé devant une classe"><x-drawing.desk class="block h-32 w-full md:h-44" preserveAspectRatio="xMidYMid slice" /></x-photo></div>
+                        <div class="page-corner max-md:hidden"><x-photo name="campus" class="h-32 w-full md:h-56" alt="Immeuble à façade vitrée"><x-drawing.board class="block h-40 w-full bg-navy md:h-52" /></x-photo></div>
+                        <div class="page-corner"><x-photo name="talk" class="h-44 w-full md:h-56" alt="Exposé devant une classe"><x-drawing.desk class="block h-44 w-full md:h-44" preserveAspectRatio="xMidYMid slice" /></x-photo></div>
                     </div>
                 </div>
                 <div>
@@ -70,9 +70,9 @@
             <section aria-label="L’école en chiffres" class="relative overflow-hidden bg-navy text-white">
                 <x-photo name="ceremony" class="absolute inset-0 size-full object-[50%_70%]" />
                 <div class="veil"></div>
-                <dl class="frame relative grid grid-cols-2 gap-8 py-14 md:grid-cols-4 md:py-20">
+                <dl class="frame relative grid grid-cols-2 gap-x-4 gap-y-6 py-8 md:grid-cols-4 md:gap-8 md:py-20">
                     @foreach (array_filter([['people', $students, 'étudiants cette année'], ['pen', $teachers, 'enseignants'], ['book', $programs->count(), 'formations'], ['school', $programs->sum('capacity'), 'places']], fn ($fact) => $fact[1]) as [$icon, $value, $label])
-                        <div class="flex flex-col items-center text-center"><span class="tile mb-3"><x-icon :name="$icon" class="size-6" /></span><dt class="order-last">{{ $label }}</dt><dd class="num font-title text-4xl md:text-5xl">{{ number_format($value, 0, ',', ' ') }}</dd></div>
+                        <div class="flex flex-col items-center text-center"><span class="tile mb-3 max-md:hidden"><x-icon :name="$icon" class="size-6" /></span><dt class="order-last">{{ $label }}</dt><dd class="num font-title text-4xl md:text-5xl">{{ number_format($value, 0, ',', ' ') }}</dd></div>
                     @endforeach
                 </dl>
             </section>
@@ -82,15 +82,15 @@
             <div class="frame">
                 <h2 class="text-3xl md:text-5xl">Les formations</h2>
                 <p class="mt-4 max-w-xl text-lg">Les frais affichés sont ceux d’un étudiant non affecté.</p>
-                <ul class="mt-10 grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+                <ul class="mt-6 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
                     @foreach ($programs as $program)
                         <li class="page-corner flex flex-col border border-line bg-white max-md:flex-row" data-enter>
                             <x-photo name="card-{{ $loop->index % 8 + 1 }}" class="w-full md:h-52 max-md:w-28 max-md:shrink-0"><span class="flex items-center justify-center bg-navy text-amber md:h-52 max-md:w-28 max-md:shrink-0"><x-icon name="book" class="size-12" /></span></x-photo>
-                            <div class="flex min-w-0 flex-1 flex-col p-4 md:p-6">
+                            <div class="flex min-w-0 flex-1 flex-col px-4 py-3 md:p-6">
                                 <p class="text-sm font-bold">{{ $cycles[$program->cycle->value] }}, {{ $program->levels->count() }} {{ $program->levels->count() > 1 ? 'années' : 'année' }}{{ $program->capacity ? ", {$program->capacity} places" : '' }}</p>
                                 <h3 class="mt-1 text-lg md:text-2xl">{{ $program->name }}</h3>
                                 <p class="mt-2 max-md:hidden">{{ $program->description }}</p>
-                                <div class="mt-auto pt-3">
+                                <div class="mt-auto pt-1 md:pt-3">
                                     <p class="num font-bold text-navy">{{ $program->levels->min('annual_fee') ? $money($program->levels->min('annual_fee')).' par an' : 'Frais sur demande' }}</p>
                                     <details><summary class="flex min-h-11 items-center text-navy-light underline">Frais par niveau</summary>
                                         <dl class="space-y-2 pb-2">@foreach ($program->levels as $level)<div class="flex justify-between gap-3 text-sm"><dt>{{ $level->name }}</dt><dd class="num font-bold whitespace-nowrap">{{ $money($level->annual_fee) }}</dd></div>@endforeach</dl></details>
@@ -98,7 +98,7 @@
                             </div>
                         </li>
                     @endforeach
-                    <li class="page-corner flex flex-col justify-center bg-navy p-6 text-white md:p-8"><h3 class="text-2xl text-white">Vous hésitez ?</h3><p class="mt-3">Envoyez une demande : la scolarité vous rappelle et vous aide à choisir. Rien à payer à cette étape.</p><a href="#preinscription" class="btn btn-accent mt-6 self-start">Se préinscrire</a></li>
+                    <li class="page-corner flex flex-col justify-center bg-navy p-8 text-white max-md:hidden"><h3 class="text-2xl text-white">Vous hésitez ?</h3><p class="mt-3">Envoyez une demande : la scolarité vous rappelle et vous aide à choisir. Rien à payer à cette étape.</p><a href="#preinscription" class="btn btn-accent mt-6 self-start">Se préinscrire</a></li>
                 </ul>
             </div>
         </section>
@@ -106,10 +106,10 @@
         @if (is_file(public_path('photos/life-1.webp')))
             <section id="campus" class="scroll-mt-20 py-section">
                 <div class="frame">
-                    <div class="page-corner" data-enter><x-photo name="team" class="h-64 w-full object-[50%_20%] md:h-[30rem]" alt="Groupe d’étudiants en costume bleu, dans un amphithéâtre" /></div>
-                    <h2 class="mt-14 text-3xl md:mt-20 md:text-5xl">La vie sur le campus</h2>
-                    <div class="mt-10 columns-2 gap-3 md:columns-3 md:gap-5">
-                        @foreach (['life-1' => ['Entraînement de football', 'h-36 md:h-64'], 'life-4' => ['Cours en amphithéâtre', 'h-52 md:h-96'], 'life-3' => ['Étudiants pendant un cours', 'h-52 md:h-96 max-md:hidden'], 'life-5' => ['Bâtiment à façade vitrée', 'h-36 md:h-64 max-md:hidden'], 'life-6' => ['Cérémonie de remise des diplômes', 'h-52 md:h-64'], 'faq' => ['Exposé jugé par un jury', 'h-36 md:h-96']] as $photo => [$alt, $size])
+                    <div class="page-corner" data-enter><x-photo name="team" class="h-44 w-full object-[50%_20%] md:h-[30rem]" alt="Groupe d’étudiants en costume bleu, dans un amphithéâtre" /></div>
+                    <h2 class="mt-8 text-3xl md:mt-20 md:text-5xl">La vie sur le campus</h2>
+                    <div class="mt-6 columns-2 md:mt-10 gap-3 md:columns-3 md:gap-5">
+                        @foreach (['life-1' => ['Entraînement de football', 'h-28 md:h-64'], 'life-4' => ['Cours en amphithéâtre', 'h-40 md:h-96'], 'life-3' => ['Étudiants pendant un cours', 'h-52 md:h-96 max-md:hidden'], 'life-5' => ['Bâtiment à façade vitrée', 'h-36 md:h-64 max-md:hidden'], 'life-6' => ['Cérémonie de remise des diplômes', 'h-40 md:h-64'], 'faq' => ['Exposé jugé par un jury', 'h-28 md:h-96']] as $photo => [$alt, $size])
                             <div class="page-corner mb-3 break-inside-avoid md:mb-5" data-enter><x-photo :name="$photo" :alt="$alt" class="w-full {{ $size }}" /></div>
                         @endforeach
                     </div>
@@ -140,7 +140,7 @@
                 <div class="md:py-8">
                     <h2 class="text-3xl text-white md:text-5xl">Ce qu’il faudra apporter</h2>
                     <p class="mt-4">La préinscription ne demande aucune pièce et aucun paiement. Si la place est accordée, préparez :</p>
-                    <ul class="mt-6 space-y-4">@foreach (['une pièce d’identité, ivoirienne ou étrangère', 'le dernier diplôme ou l’attestation de réussite', 'les relevés de notes de la dernière année', 'la fiche d’affectation, pour les étudiants affectés par l’État'] as $piece)<li class="flex items-center gap-4"><span class="tile"><x-icon name="file" class="size-6" /></span>{{ $piece }}</li>@endforeach</ul>
+                    <ul class="mt-6 space-y-3 md:space-y-4">@foreach (['une pièce d’identité, ivoirienne ou étrangère', 'le dernier diplôme ou l’attestation de réussite', 'les relevés de notes de la dernière année', 'la fiche d’affectation, pour les étudiants affectés par l’État'] as $piece)<li class="flex items-center gap-4"><span class="tile"><x-icon name="file" class="size-6" /></span>{{ $piece }}</li>@endforeach</ul>
                 </div>
             </div>
         </section>
@@ -148,7 +148,7 @@
         <section id="questions" class="scroll-mt-20 py-section">
             <div class="frame">
                 <h2 class="text-3xl md:text-5xl">Questions fréquentes</h2>
-                <div class="mt-10 grid items-start gap-4 md:grid-cols-2">
+                <div class="mt-6 grid items-start gap-3 md:mt-10 md:grid-cols-2 md:gap-4">
                     @foreach ([
                         'Peut-on payer en plusieurs fois ?' => 'Oui. Le nombre de tranches dépend du niveau, et les dates sont données à l’inscription. Chaque versement donne un reçu numéroté.',
                         'Quelle différence entre affecté et non affecté ?' => 'Un étudiant affecté est orienté par l’État, qui prend en charge une partie des frais. Un étudiant non affecté s’inscrit directement et paie la scolarité affichée.',
@@ -165,13 +165,13 @@
             <section class="bg-mist py-section">
                 <div class="frame grid gap-10 md:grid-cols-2">
                     @if ($year)<div><h2 class="text-3xl md:text-4xl">Dates de l’année {{ $year->label }}</h2><dl class="mt-5 border-t-2 border-navy">@foreach ($year->semesters as $semester)<div class="border-b border-line py-3"><dt class="font-bold">Semestre {{ $semester->number }}</dt><dd>du {{ $semester->starts_on->translatedFormat('j F Y') }} au {{ $semester->ends_on->translatedFormat('j F Y') }}</dd></div>@endforeach</dl></div>@endif
-                    @if ($news->isNotEmpty())<div><h2 class="text-3xl md:text-4xl">Annonces</h2><ul class="mt-5 border-t-2 border-navy">@foreach ($news as $item)<li class="border-b border-line py-3"><p class="font-bold">{{ $item->title }}</p><p>{{ $item->body }}</p><p class="text-sm">{{ $item->published_at->translatedFormat('j F Y') }}</p></li>@endforeach</ul></div>@endif
+                    @if ($news->isNotEmpty())<div><h2 class="text-3xl md:text-4xl">Annonces</h2><ul class="mt-5 border-t-2 border-navy">@foreach ($news as $item)<li class="border-b border-line py-3"><p class="font-bold">{{ $item->title }}</p><p class="max-md:line-clamp-2">{{ $item->body }}</p><p class="text-sm">{{ $item->published_at->translatedFormat('j F Y') }}</p></li>@endforeach</ul></div>@endif
                 </div>
             </section>
         @endif
     </main>
 
-    <footer class="bg-navy-deep py-14 text-white max-md:pb-28">
+    <footer class="bg-navy-deep py-10 text-white max-md:pb-28 md:py-14">
         <div class="frame grid gap-8 md:grid-cols-4">
             <div class="md:col-span-2"><p class="font-title text-2xl">{{ $school->name }}</p><p class="mt-3 max-w-sm">{{ $school->description }}</p></div>
             <div><p class="font-title text-lg text-amber">Nous trouver</p><p class="mt-3">{{ $school->address }}<br>{{ $school->city }}</p>@if ($school->phone)<p>{{ $school->phone }}</p>@endif @if ($school->email)<p>{{ $school->email }}</p>@endif @if ($school->whatsapp)<a class="inline-flex min-h-11 items-center text-white" href="https://wa.me/{{ preg_replace('/\D/', '', $school->whatsapp) }}" rel="noopener">Écrire sur WhatsApp</a>@endif</div>
