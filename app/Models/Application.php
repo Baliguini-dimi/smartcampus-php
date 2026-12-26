@@ -15,4 +15,15 @@ class Application extends SchoolModel
     {
         return $this->belongsTo(Program::class);
     }
+
+    /** The file opened from this application, once the person is enrolled. */
+    public function student(): BelongsTo
+    {
+        return $this->belongsTo(Student::class);
+    }
+
+    public function canBeEnrolled(): bool
+    {
+        return $this->status === ApplicationStatus::Accepted && $this->student_id === null;
+    }
 }

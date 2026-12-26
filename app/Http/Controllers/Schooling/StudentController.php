@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Schooling\StudentRequest;
 use App\Models\AcademicYear;
 use App\Models\ActivityLog;
+use App\Models\Application;
 use App\Models\Enrolment;
 use App\Models\Level;
 use App\Models\Program;
@@ -83,21 +84,32 @@ class StudentController extends Controller
         return session()->has('credentials') ? $response->header('Cache-Control', 'no-store, private') : $response;
     }
 
-    public function create()
+    /** From an accepted application, what the person already typed is filled in. */
+    public function create(Request $request)
     {
-        return view('schooling.students.form', ['student' => new Student, ...$this->enrolmentChoices()]);
+        $application = $request->filled('preinscription') ? Application::with('program')->findOrFail($request->integer('preinscription')) : null;
+
+        if ($application && ! $application->canBeEnrolled()) {
+            return redirect()->route('applications.index')->withErrors(['application_id' => 'Acceptez d’abord cette préinscription, ou ouvrez le dossier déjà créé.']);
+        }
+
+        return view('schooling.students.form', [
+            'student' => new Student($application?->only('last_name', 'first_names', 'phone', 'email') ?? []),
+            'application' => $application,
+            ...$this->enrolmentChoices(),
+        ]);
     }
 
     public function store(StudentRequest $request)
     {
-        $student = $this->enrolments->register($request->identity(), $this->validatedEnrolment($request));
+        $student = $this->enrolments->register($request->identity(), $this->validatedEnrolment($request), $request->validated('application_id'));
 
         return redirect()->route('students.show', $student)->with('success', "Étudiant inscrit, matricule {$student->matricule}.");
     }
 
     public function edit(Student $student)
     {
-        return view('schooling.students.form', ['student' => $student]);
+        return view('schooling.students.form', ['student' => $student, 'application' => null]);
     }
 
     public function update(StudentRequest $request, Student $student)

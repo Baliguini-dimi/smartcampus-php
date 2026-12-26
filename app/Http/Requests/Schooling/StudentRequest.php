@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Schooling;
 
 use App\Services\Schooling\Phone;
+use App\Support\InSchool;
 use Illuminate\Foundation\Http\FormRequest;
 
 /** Identity of a student. Only the name is required: a missing birth date never blocks a registration. */
@@ -30,6 +31,7 @@ class StudentRequest extends FormRequest
             'address' => 'nullable|string|max:255',
             'emergency_name' => 'nullable|string|max:255',
             'emergency_phone' => ['nullable', 'string', 'max:30', Phone::rule()],
+            'application_id' => ['nullable', 'integer', InSchool::exists('applications')],
         ];
     }
 
@@ -37,6 +39,7 @@ class StudentRequest extends FormRequest
     public function identity(): array
     {
         $data = array_intersect_key($this->validated(), $this->rules());
+        unset($data['application_id']);
 
         foreach (['phone', 'emergency_phone'] as $field) {
             if (! empty($data[$field])) {

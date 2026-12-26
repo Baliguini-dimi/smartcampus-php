@@ -6,6 +6,7 @@ use App\Enums\EnrolmentKind;
 use App\Enums\EnrolmentStatus;
 use App\Models\AcademicYear;
 use App\Models\ActivityLog;
+use App\Models\Application;
 use App\Models\Enrolment;
 use App\Models\Level;
 use App\Models\School;
@@ -21,16 +22,23 @@ class EnrolmentService
     public function __construct(private CurrentSchool $current) {}
 
     /** A new student with his first enrolment, matricule and instalments. */
-    public function register(array $identity, array $enrolment): Student
+    public function register(array $identity, array $enrolment, int|string|null $applicationId = null): Student
     {
-        return DB::transaction(function () use ($identity, $enrolment) {
+        return DB::transaction(function () use ($identity, $enrolment, $applicationId) {
             // One registration at a time inside a school, so two people never get the same matricule.
             School::whereKey($this->current->id())->lockForUpdate()->first();
+
+            $application = $applicationId ? Application::lockForUpdate()->findOrFail($applicationId) : null;
+
+            if ($application && ! $application->canBeEnrolled()) {
+                $this->fail('application_id', 'Cette préinscription n’est pas acceptée, ou la personne est déjà inscrite.');
+            }
 
             $year = AcademicYear::findOrFail($enrolment['academic_year_id']);
             $student = Student::create([...$identity, 'matricule' => $this->nextMatricule($year)]);
             $this->enrol($student, $enrolment);
-            ActivityLog::record('student.create', "Étudiant {$student->matricule} inscrit.");
+            $application?->update(['student_id' => $student->id]);
+            ActivityLog::record('student.create', "Étudiant {$student->matricule} inscrit".($application ? " depuis la préinscription {$application->reference}." : '.'));
 
             return $student;
         });

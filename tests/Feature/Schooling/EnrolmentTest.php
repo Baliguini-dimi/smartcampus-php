@@ -5,7 +5,9 @@ namespace Tests\Feature\Schooling;
 use App\Enums\Role;
 use App\Models\AcademicYear;
 use App\Models\ActivityLog;
+use App\Models\Application;
 use App\Models\Level;
+use App\Models\Program;
 use App\Models\Student;
 use App\Models\StudentGroup;
 use App\Models\User;
@@ -46,6 +48,39 @@ class EnrolmentTest extends TestCase
             $this->assertNull($second->birth_date);
             $this->assertTrue($first->enrolments[0]->instalments->every(fn ($item) => $item->due_on->greaterThanOrEqualTo(today())));
         });
+    }
+
+    public function test_an_accepted_application_becomes_a_file_only_once(): void
+    {
+        $school = $this->createSchool();
+        $other = $this->createSchool('Autre École');
+        $make = fn ($where, string $status, string $reference) => $this->inSchool($where, fn () => Application::create([
+            'program_id' => Program::first()->id, 'reference' => $reference, 'last_name' => 'Tano', 'first_names' => 'Ama',
+            'phone' => '+2250700000001', 'last_diploma' => 'Baccalauréat', 'status' => $status,
+        ]));
+        $accepted = $make($school, 'accepted', 'PRE-1');
+        $received = $make($school, 'received', 'PRE-2');
+        $foreign = $make($other, 'accepted', 'PRE-3');
+        $this->enter($this->createMember($school, Role::Registrar));
+
+        $this->get(route('applications.index'))->assertOk()->assertSee('Inscrire cet étudiant');
+        $this->get(route('students.create', ['preinscription' => $accepted->id]))->assertOk()->assertSee('value="Tano"', false)->assertSee('PRE-1');
+        $this->get(route('students.create', ['preinscription' => $received->id]))->assertRedirect(route('applications.index'));
+        $this->get(route('students.create', ['preinscription' => $foreign->id]))->assertNotFound();
+
+        $this->post('/espace/etudiants', $this->form($school, ['application_id' => $received->id]))->assertSessionHasErrors('application_id');
+        $this->post('/espace/etudiants', $this->form($school, ['application_id' => $foreign->id]))->assertSessionHasErrors('application_id');
+        $this->inSchool($school, fn () => $this->assertSame(0, Student::count()));
+
+        $this->post('/espace/etudiants', $this->form($school, ['application_id' => $accepted->id]))->assertSessionHasNoErrors();
+        $this->post('/espace/etudiants', $this->form($school, ['application_id' => $accepted->id]))->assertSessionHasErrors('application_id');
+        $this->put(route('applications.update', $accepted), ['status' => 'refused'])->assertSessionHasErrors('status');
+
+        $this->inSchool($school, function () use ($accepted) {
+            $this->assertSame(1, Student::count());
+            $this->assertSame(Student::first()->id, $accepted->fresh()->student_id);
+        });
+        $this->get(route('applications.index'))->assertSee('Ouvrir le dossier')->assertDontSee('Inscrire cet étudiant');
     }
 
     public function test_changing_the_discount_rebuilds_instalments_and_a_reason_is_required(): void

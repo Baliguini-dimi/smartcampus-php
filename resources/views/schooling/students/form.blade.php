@@ -1,7 +1,12 @@
-<x-layouts.app :title="$student->exists ? 'Corriger le dossier' : 'Inscrire un étudiant'" :back="$student->exists ? route('students.show', $student) : route('students.index')">
+<x-layouts.app :title="$student->exists ? 'Corriger le dossier' : 'Inscrire un étudiant'" :back="$student->exists ? route('students.show', $student) : route($application ? 'applications.index' : 'students.index')">
     <form method="post" action="{{ $student->exists ? route('students.update', $student) : route('students.store') }}" class="max-w-2xl space-y-6">
         @csrf
         @if ($student->exists) @method('put') @endif
+
+        @if ($application)
+            <input type="hidden" name="application_id" value="{{ $application->id }}">
+            <p class="rounded-sm border-l-4 border-navy bg-mist px-4 py-3">Préinscription {{ $application->reference }}, pour {{ $application->program->name }}.@if ($application->last_diploma) Dernier diplôme : {{ $application->last_diploma }}.@endif Complétez l’identité, puis choisissez le niveau.</p>
+        @endif
 
         <p class="hint">Ces données servent à la scolarité de l’étudiant. Elles sont conservées le temps fixé par l’école ; l’étudiant peut les consulter et les faire corriger.</p>
 
