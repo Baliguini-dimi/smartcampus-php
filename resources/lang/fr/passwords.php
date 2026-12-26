@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'reset' => 'Votre mot de passe est changé.',
-    'sent' => 'Le lien de changement vient de partir.',
-    'throttled' => 'Attendez un peu avant de réessayer.',
-    'token' => 'Ce lien n\'est plus valable. Demandez-en un nouveau.',
-    'user' => 'Ce lien n\'est plus valable. Demandez-en un nouveau.',
+    'reset' => 'Votre mot de passe a été changé.',
+    'sent' => 'Si un compte existe pour cette adresse, un lien vient d’être envoyé.',
+    'throttled' => 'Patientez avant de demander un nouveau lien.',
+    'token' => 'Ce lien n’est plus valable. Demandez-en un autre.',
+    'user' => 'Si un compte existe pour cette adresse, un lien vient d’être envoyé.',
 ];

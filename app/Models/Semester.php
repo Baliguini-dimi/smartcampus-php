@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Validation\ValidationException;
 
 class Semester extends SchoolModel
 {
@@ -21,5 +22,15 @@ class Semester extends SchoolModel
     public function courses(): HasMany
     {
         return $this->hasMany(Course::class);
+    }
+
+    /** Needs academicYear. */
+    public function assertOpen(): void
+    {
+        $this->academicYear->assertOpen();
+
+        if ($this->closed_at !== null) {
+            throw ValidationException::withMessages(['semester' => 'Ce semestre est clôturé : il ne peut plus être modifié.']);
+        }
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\Role;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -68,5 +70,13 @@ class Student extends SchoolModel
     public function isAdult(): bool
     {
         return $this->birth_date !== null && $this->birth_date->age >= 18;
+    }
+
+    /** A program head sees only the students of his programs. Permissions are checked before. */
+    public function scopeVisibleTo(Builder $query, User $user): void
+    {
+        if ($user->role === Role::ProgramHead) {
+            $query->whereHas('enrolments.level.program', fn ($program) => $program->where('head_id', $user->id));
+        }
     }
 }
