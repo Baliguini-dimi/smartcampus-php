@@ -1,23 +1,36 @@
 <x-layouts.app title="Bonjour {{ explode(' ', $user->name)[0] }}">
+    <x-slot:banner>
+        <header class="page-corner relative mb-6 bg-navy text-white">
+            <x-photo name="banner" eager class="object-[50%_25%] max-md:h-28 max-md:w-full md:absolute md:inset-y-0 md:right-0 md:h-full md:w-1/2" />
+            <div class="relative px-5 py-6 md:w-1/2 md:px-8 md:py-12">
+                <h1 class="text-3xl text-white md:text-4xl">Bonjour {{ explode(' ', $user->name)[0] }}</h1>
+                <p class="mt-2">{{ ucfirst(today()->translatedFormat('l j F Y')) }}, {{ $user->school?->name }}</p>
+            </div>
+        </header>
+    </x-slot:banner>
     <div class="space-y-6">
         @isset($figures)
-            <dl class="grid gap-x-8 gap-y-4 border-b border-line pb-6 sm:grid-cols-2 lg:grid-cols-3">
+            @php($icons = collect(\App\Support\Navigation::for($user))->pluck('icon', 'route'))
+            <dl class="grid gap-3 sm:grid-cols-2 md:gap-5 xl:grid-cols-3">
                 @foreach ($figures as $figure)
-                    <div>
-                        <dt class="text-sm">{{ $figure['label'] }}</dt>
-                        <dd><a href="{{ route($figure['route']) }}" class="inline-flex min-h-11 items-center font-title text-2xl text-navy">{{ $figure['value'] }}</a>
-                            @if ($figure['note'])<span class="block text-sm">{{ $figure['note'] }}</span>@endif</dd>
+                    <div class="sheet flex items-start gap-3 !p-4">
+                        <span class="tile"><x-icon :name="$icons[$figure['route']] ?? 'file'" class="size-6" /></span>
+                        <div class="min-w-0"><dt class="text-sm">{{ $figure['label'] }}</dt>
+                            <dd><a href="{{ route($figure['route']) }}" class="num inline-flex min-h-11 items-center font-title text-xl whitespace-nowrap text-navy">{{ $figure['value'] }}</a>
+                                @if ($figure['note'])<span class="block text-sm">{{ $figure['note'] }}</span>@endif</dd></div>
                     </div>
                 @endforeach
             </dl>
         @endisset
 
+        @if ($announcements->isNotEmpty())<div class="space-y-3">
         @foreach ($announcements as $announcement)
-            <article class="border-l-4 {{ $announcement->is_urgent ? 'border-bad' : 'border-amber' }} px-4 py-1">
+            <article class="rounded-sm border-l-4 bg-mist {{ $announcement->is_urgent ? 'border-bad' : 'border-amber' }} px-4 py-3">
                 <h2 class="font-text text-base font-bold">@if ($announcement->is_urgent)Urgent : @endif{{ $announcement->title }}</h2>
                 <p class="text-sm">{{ str($announcement->body)->limit(180) }}</p>
             </article>
         @endforeach
+        </div>@endif
 
         @if ($unread)
             <p><a href="{{ route('threads.index') }}" class="inline-flex min-h-11 items-center font-bold">{{ $unread }} {{ $unread > 1 ? 'messages non lus' : 'message non lu' }}</a></p>

@@ -19,12 +19,13 @@
     --color-warn: #F59E0B;
     --color-info: #3B82F6;
 
-    --font-title: 'Young Serif', Georgia, serif;
-    --font-text: 'Andika', 'Segoe UI', Verdana, sans-serif;
+    --font-title: 'Figtree Variable', 'Segoe UI', Arial, sans-serif;
+    --font-text: 'Figtree Variable', 'Segoe UI', Arial, sans-serif;
 
     --radius-*: initial;
-    --radius-sm: 2px;
-    --radius-page: 1.75rem;
+    --radius-sm: 0.625rem;
+    --radius-card: 1.25rem;
+    --radius-page: clamp(1.75rem, 4vw, 3rem);
     --radius-full: 9999px;
     --shadow-*: initial;
 

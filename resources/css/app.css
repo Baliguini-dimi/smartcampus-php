@@ -1,6 +1,4 @@
-@import '@fontsource/young-serif/latin-400.css';
-@import '@fontsource/andika/latin-400.css';
-@import '@fontsource/andika/latin-700.css';
+@import '@fontsource-variable/figtree/wght.css';
 @import 'tailwindcss';
 @import './tokens.css';
 
@@ -11,7 +9,7 @@
     [x-cloak] { display: none !important; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body { @apply bg-white font-text text-ink antialiased; line-height: 1.55; }
-    h1, h2, h3 { @apply font-title text-navy; line-height: 1.2; text-wrap: balance; }
+    h1, h2, h3 { @apply font-title text-navy; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
     a { @apply text-navy-light; }
     :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-navy); }
     ::selection { background: var(--color-amber); color: var(--color-navy); }
@@ -19,11 +17,12 @@
 }
 
 @layer components {
-    .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 py-2 font-bold no-underline transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2 font-bold no-underline transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
     .btn-main { @apply bg-brand text-white hover:bg-navy-light; }
     .btn-accent { @apply bg-accent text-navy hover:bg-white; }
     .btn-line { @apply border-2 border-navy bg-white text-navy hover:bg-navy hover:text-white; }
     .btn-plain { @apply px-3 text-navy-light underline underline-offset-4 hover:text-navy; }
+    .font-title { font-weight: 800; }
     .btn-small { @apply px-3 py-1 text-sm; }
 
     .input { @apply block min-h-11 w-full rounded-sm border-2 border-muted bg-white px-3 py-2 text-base text-ink; }
@@ -34,8 +33,11 @@
     .hint { @apply mt-1 text-sm text-ink; }
     .frame { @apply mx-auto w-full max-w-6xl px-4 md:px-8; }
 
-    /* A sheet of the exercise book: one line at the top, one margin on the left. */
-    .sheet { @apply border border-line border-t-4 border-t-navy bg-white p-4 md:p-6; }
+    .sheet { @apply rounded-card border border-line bg-white p-4 md:p-6; }
+    /* An icon on its amber tile. */
+    .tile { @apply flex size-12 shrink-0 items-center justify-center rounded-sm bg-accent text-navy; }
+    /* A dark veil keeps white text readable on any photo. */
+    .veil { @apply absolute inset-0 bg-navy-deep/65; }
     .sheet > h2:first-child { @apply mb-4 text-xl; }
 
     .status { @apply inline-flex items-center gap-2 text-sm font-bold whitespace-nowrap; }
@@ -67,7 +69,7 @@
     }
 }
 
-/* Large rounded picture with one square corner, like a page. Public pages only. */
+/* Large rounded picture with one square corner, like a page. */
 .page-corner { border-radius: var(--radius-page); border-bottom-left-radius: 0; overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {

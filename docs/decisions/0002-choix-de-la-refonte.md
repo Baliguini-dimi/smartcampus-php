@@ -9,7 +9,7 @@ Statut : acceptés par défaut le 26 décembre 2026, à relire par Dem's. Chacun
 | Arrondi | Chaque moyenne affichée est arrondie au centième, demi vers le haut. Le niveau suivant part de la valeur affichée. | Un étudiant peut refaire le calcul avec son relevé et trouver le même résultat. |
 | Absence à une évaluation | Compte 0, sauf si elle est justifiée : la note reste alors à compléter. | Règle prudente, à confirmer par l'école. |
 | Annulation d'un paiement | Une personne demande, une autre confirme. Le reçu garde son numéro. | Personne n'annule seul un encaissement. |
-| Polices | Young Serif et Andika, proposées dans le dossier de départ. | Un seul fichier à changer si Dem's en préfère d'autres : `resources/css/tokens.css`. |
+| Police | Figtree, choisie par Dem's parmi trois. Elle remplace Young Serif et Andika. | Proche du modèle Eduka, une seule police variable à charger. |
 | Photos | Aucune photo fournie n'est placée dans le dépôt. | Elles montrent de vraies personnes, dont des mineurs, et de vraies écoles. |
 | BTS | Moyennes internes, sans crédits ni compensation. | L'examen final est national. |
 | Compensation | Entre les UE d'une même catégorie seulement, au-dessus d'une note plancher réglable (5 sur 20). | Règle prudente, à confirmer par l'école. |
@@ -19,5 +19,5 @@ Statut : acceptés par défaut le 26 décembre 2026, à relire par Dem's. Chacun
 | Absences | L'alerte compte les heures non justifiées. Un retard est noté à part. | Règle simple à expliquer. |
 | Accès d'un parent | Fermé tant que l'étudiant majeur n'a pas accepté. Une date de naissance inconnue compte comme majeur. | Protection des données par défaut. |
 | Relance d'un impayé | Envoyée à l'étudiant. Son contact d'urgence n'est utilisé que pour un mineur. | La dette d'un adulte ne regarde que lui. |
-| Dessins du site | Illustrations au trait dessinées pour le projet. | Aucune photo fournie n'est publiable en l'état. |
+| Photos du site | Photos du dossier de Dem's en local, hors de Git. Les dessins les remplacent si elles manquent. | Dem's veut le style d'Eduka Home 3 ; les personnes visibles n'ont pas encore donné leur accord pour une mise en ligne. |
 | Page d'accueil | L'adresse principale montre la première école active. | Une démo doit s'ouvrir sur quelque chose de concret. |

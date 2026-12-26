@@ -71,4 +71,9 @@ class SiteTest extends TestCase
         $this->post("/ecole/{$school->slug}/preinscription", $this->form(['program_id' => $program->id]))->assertForbidden();
         $this->enter($this->createMember($school, Role::Registrar))->get('/espace')->assertOk();
     }
+
+    public function test_a_missing_photo_leaves_its_place_to_the_drawing(): void
+    {
+        $this->blade('<x-photo name="does-not-exist" alt="Photo">Dessin</x-photo>')->assertSee('Dessin')->assertDontSee('<img', false);
+    }
 }

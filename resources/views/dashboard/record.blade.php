@@ -1,6 +1,6 @@
 <section class="sheet">
     <h2>{{ $child ? $child->fullName() : 'Ma scolarité' }}</h2>
-    <dl class="mb-4 space-y-2">
+    <dl class="mb-5 space-y-3 rounded-sm bg-mist p-4">
         @if ($file['result'])
             <div class="flex justify-between gap-4"><dt>Dernier semestre</dt><dd class="text-right font-bold">{{ $file['result']->average === null ? 'Sans moyenne' : \App\Support\Score::format($file['result']->average) }}<br><span class="text-sm font-normal">{{ $file['result']->decision->label() }}</span></dd></div>
         @endif

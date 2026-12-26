@@ -1,6 +1,6 @@
 # Direction visuelle
 
-Le tableau, la craie, le cahier. L'interface a le sérieux d'un registre bien tenu et la clarté d'un cahier propre. Valeurs : `resources/css/tokens.css`, seul fichier à changer.
+Le site public reprend la composition d'Eduka, page Home 3 : grandes photos, formes rondes, icônes sur fond ambre, sections claires et sombres en alternance. Son code, ses textes et ses images ne sont pas copiés. Les espaces de travail gardent le même style, en plus sobre. Valeurs : `resources/css/tokens.css`, seul fichier à changer.
 
 ## Couleurs, validées le 26 décembre 2026
 
@@ -18,15 +18,22 @@ Le tableau, la craie, le cahier. L'interface a le sérieux d'un registre bien te
 - Rouge, vert, orange et bleu servent aux pastilles et aux graphiques. L'état est toujours écrit, en ink.
 - Aplats seulement. Une école peut remplacer navy et amber, après contrôle du contraste.
 
-## Typographie, à confirmer
+## Typographie, validée le 26 décembre 2026
 
-Young Serif pour les titres, Andika pour le texte. Les deux sont hébergées avec le site. Chiffres alignés dans les tableaux.
+Figtree pour les titres (graisse 800) et le texte. Une seule police variable, hébergée avec le site. Chiffres alignés dans les tableaux.
+
+## Photos
+
+- Composant `x-photo` : il affiche `public/photos/<nom>.webp`, ou le dessin placé dedans si le fichier manque.
+- `public/photos` est exclu de Git : ces photos montrent de vraies personnes. Rien en ligne sans l'accord des personnes et des photographes.
+- Texte sur photo : toujours un voile (`veil`) ou un aplat marine.
+- Ne jamais associer une photo à un étudiant fictif, à une note ou à une dette.
 
 ## Formes
 
-- Traits plutôt qu'ombres. Angles presque droits dans les espaces de travail.
-- `sheet` : une feuille, un trait marine en haut. Ne pas en faire une grille de cartes identiques.
-- `page-corner` : grande photo arrondie avec un coin droit. Site public seulement.
+- Traits plutôt qu'ombres. Boutons en pilule, champs et cartes arrondis.
+- `sheet` : carte blanche arrondie, bordure fine. `tile` : icône marine sur un carré ambre.
+- `page-corner` : grande forme arrondie avec un coin droit. Photos, formations, formulaire et bandeau d'accueil.
 - Icônes dessinées pour le projet, trait de 1,75, dans `components/icon.blade.php`.
 
 ## Téléphone d'abord
