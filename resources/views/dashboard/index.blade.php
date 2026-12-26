@@ -16,7 +16,7 @@
                     <div class="sheet flex items-start gap-3 !p-4">
                         <span class="tile"><x-icon :name="$icons[$figure['route']] ?? 'file'" class="size-6" /></span>
                         <div class="min-w-0"><dt class="text-sm">{{ $figure['label'] }}</dt>
-                            <dd><a href="{{ route($figure['route']) }}" class="num inline-flex min-h-11 items-center font-title text-xl whitespace-nowrap text-navy">{{ $figure['value'] }}</a>
+                            <dd><a href="{{ route($figure['route'], $figure['query']) }}" class="num inline-flex min-h-11 items-center font-title text-xl whitespace-nowrap text-navy">{{ $figure['value'] }}</a>
                                 @if ($figure['note'])<span class="block text-sm">{{ $figure['note'] }}</span>@endif</dd></div>
                     </div>
                 @endforeach

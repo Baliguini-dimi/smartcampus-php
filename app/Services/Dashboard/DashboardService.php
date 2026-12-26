@@ -69,7 +69,7 @@ class DashboardService
             'figures' => [
                 $this->figure('Étudiants inscrits', $this->number($this->enrolled($year)->count()), 'students.index'),
                 $this->figure('Encaissé cette année', Money::format($totals['collected']), 'payments.index', 'sur '.Money::format($totals['expected'])),
-                $this->figure('En retard de paiement', Money::format($totals['overdue']), 'arrears.index', $this->count($totals['late_students'], 'étudiant')),
+                $this->figure('En retard cette année', Money::format($totals['overdue']), 'arrears.index', $this->count($totals['late_students'], 'inscription'), ['year' => $year?->id]),
             ],
             'tasks' => $this->tasks([
                 ['Notes à valider', $this->toValidate($user), 'validation.index'],
@@ -115,7 +115,7 @@ class DashboardService
         return [
             'figures' => [
                 $this->figure('Encaissé aujourd’hui', Money::format((int) (clone $today)->sum('amount')), 'payments.index', $this->count((clone $today)->count(), 'reçu')),
-                $this->figure('En retard de paiement', Money::format($totals['overdue']), 'arrears.index', $this->count($totals['late_students'], 'étudiant')),
+                $this->figure('En retard cette année', Money::format($totals['overdue']), 'arrears.index', $this->count($totals['late_students'], 'inscription'), ['year' => $year?->id]),
                 $this->figure('Ma caisse', CashSession::where('user_id', $user->id)->whereNull('closed_at')->exists() ? 'Ouverte' : 'Fermée', 'cash.index'),
             ],
             'months' => $this->months(),
@@ -237,9 +237,9 @@ class DashboardService
             ->map(fn ($list, $name) => ['label' => $name, 'value' => $list->count()])->sortByDesc('value')->values()->all();
     }
 
-    private function figure(string $label, string $value, string $route, ?string $note = null): array
+    private function figure(string $label, string $value, string $route, ?string $note = null, array $query = []): array
     {
-        return compact('label', 'value', 'route', 'note');
+        return compact('label', 'value', 'route', 'note', 'query');
     }
 
     private function tasks(array $tasks): Collection

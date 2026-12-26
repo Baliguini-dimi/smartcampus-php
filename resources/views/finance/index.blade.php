@@ -1,4 +1,4 @@
-<x-layouts.app title="Encaisser">
+<x-layouts.app :title="auth()->user()->can('finance.collect') ? 'Encaisser' : 'Paiements'">
     <form method="get" action="{{ route('payments.index') }}" role="search" class="mb-5 flex items-end gap-2">
         <div class="min-w-0 flex-1">
             <label for="q" class="label">Nom, prénoms ou matricule</label>

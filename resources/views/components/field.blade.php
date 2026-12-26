@@ -1,10 +1,10 @@
-@props(['name', 'label', 'type' => 'text', 'value' => null, 'hint' => null, 'options' => null, 'required' => false, 'empty' => null, 'bag' => 'default'])
+@props(['name', 'label', 'type' => 'text', 'value' => null, 'hint' => null, 'options' => null, 'required' => false, 'empty' => null, 'bag' => 'default', 'note' => 'facultatif'])
 @php($id = 'f-'.str_replace(['[', ']', '.'], '-', $name))
 @php($error = $errors->getBag($bag)->first($name))
 @php($current = $type === 'password' ? null : old($name, $value))
 @php($describe = trim(($hint ? "$id-hint " : '').($error ? "$id-error" : '')))
 <div>
-    <label for="{{ $id }}" class="label">{{ $label }}@unless ($required) <span class="optional font-normal">(facultatif)</span>@endunless</label>
+    <label for="{{ $id }}" class="label">{{ $label }}@unless ($required) <span class="optional font-normal">({{ $note }})</span>@endunless</label>
     @if ($options !== null)
         <select id="{{ $id }}" name="{{ $name }}" @required($required) @if ($error) aria-invalid="true" @endif @if ($describe) aria-describedby="{{ $describe }}" @endif {{ $attributes->class('input') }}>
             @if ($empty !== null)<option value="">{{ $empty }}</option>@endif

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Finance;
 
 use App\Enums\PaymentMethod;
+use App\Models\AcademicYear;
 use App\Models\Instalment;
 use App\Models\Level;
 use App\Models\PaymentReminder;
@@ -31,6 +32,10 @@ class ArrearsTest extends FinanceTestCase
             $this->assertSame([125000, 60000], $rows->map(fn ($row) => (int) $row->overdue_amount)->all());
             $this->assertStringStartsWith(today()->subDays(60)->toDateString(), $rows->first()->late_since);
             $this->assertSame(['count' => 2, 'amount' => 185000], app(ArrearsService::class)->total());
+
+            $year = AcademicYear::firstOrFail()->id;
+            $this->assertSame(2, app(ArrearsService::class)->page(academicYearId: $year)->total());
+            $this->assertSame(['count' => 0, 'amount' => 0], app(ArrearsService::class)->total(academicYearId: $year + 999));
 
             $level = Level::firstOrFail();
             $this->assertSame(2, app(ArrearsService::class)->page(programId: $level->program_id, levelId: $level->id)->total());

@@ -1,5 +1,6 @@
 <x-layouts.app title="Impayés">
-    <form method="get" action="{{ route('arrears.index') }}" class="mb-5 grid items-end gap-3 md:grid-cols-[1fr_1fr_auto]">
+    <form method="get" action="{{ route('arrears.index') }}" class="mb-5 grid items-end gap-3 md:grid-cols-[1fr_1fr_1fr_auto]">
+        <x-field name="year" label="Année" :options="$years" empty="Toutes" :value="$yearId" />
         <x-field name="program" label="Filière" :options="$programs" empty="Toutes" :value="$programId" />
         <x-field name="level" label="Niveau" :options="$levels" empty="Tous" :value="$levelId" />
         <button class="btn btn-line">Filtrer</button>
@@ -7,7 +8,7 @@
 
     <p class="mb-5 border-l-4 border-navy bg-mist px-4 py-3">
         <span class="num font-bold">{{ \App\Support\Money::format($total['amount']) }}</span> en retard,
-        {{ $total['count'] }} {{ $total['count'] > 1 ? 'inscriptions' : 'inscription' }}.
+        {{ $total['count'] }} {{ $total['count'] > 1 ? 'inscriptions' : 'inscription' }}, {{ $yearId && isset($years[$yearId]) ? 'année '.$years[$yearId] : 'toutes années confondues' }}.
     </p>
 
     <section class="sheet">

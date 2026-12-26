@@ -16,8 +16,8 @@
                 <x-field name="amount" label="Montant en F CFA" :value="$situation['next']" inputmode="numeric" autocomplete="off" required
                          hint="Proposé : la prochaine échéance. Au plus {{ \App\Support\Money::format($situation['balance']) }}." />
                 <x-field name="method" label="Moyen de paiement" :options="$methods" empty="Choisir" required />
-                <x-field name="reference" label="Référence de la transaction" maxlength="80" autocomplete="off"
-                         hint="Obligatoire pour tout paiement hors espèces." />
+                <x-field name="reference" label="Référence de la transaction" maxlength="80" autocomplete="off" note="obligatoire, sauf en espèces"
+                         hint="Le numéro de la transaction ou du virement." />
                 <button class="btn btn-main w-full md:w-auto">Enregistrer le paiement</button>
             </form>
         </section>
