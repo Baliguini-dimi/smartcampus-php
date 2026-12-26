@@ -1,4 +1,5 @@
 <x-layouts.app :title="'Année '.$year->label" :back="route('years.index')">
+    <x-demo-note route="groups.store" />
     @unless ($year->closed_at)
         <x-slot:actions>
             @unless ($year->is_current)

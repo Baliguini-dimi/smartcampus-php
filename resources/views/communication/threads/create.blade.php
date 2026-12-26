@@ -1,4 +1,5 @@
 <x-layouts.app title="Nouveau message" :back="route('threads.index')">
+    <x-demo-note route="threads.store" />
     @if ($recipients->isEmpty())
         <x-empty title="Aucun destinataire disponible pour le moment." />
     @else

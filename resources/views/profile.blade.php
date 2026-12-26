@@ -1,4 +1,5 @@
 <x-layouts.app title="Mon profil">
+    <x-demo-note route="password.update" />
     <div class="grid gap-6 lg:grid-cols-2">
         <section class="sheet"><h2>Identité</h2>
             <form method="post" action="{{ route('profile.update') }}" class="space-y-4">@csrf @method('put')

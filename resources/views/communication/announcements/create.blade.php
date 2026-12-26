@@ -1,4 +1,5 @@
 <x-layouts.app title="Publier une annonce" :back="route('announcements.index')">
+    <x-demo-note route="announcements.store" />
     <form method="post" action="{{ route('announcements.store') }}" class="sheet max-w-xl space-y-4">@csrf
         <x-field name="title" label="Titre" maxlength="150" required />
         <x-field name="body" label="Message" type="textarea" required />

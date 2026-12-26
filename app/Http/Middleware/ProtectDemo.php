@@ -21,6 +21,12 @@ class ProtectDemo
 
     private const MESSAGE = 'La démonstration ne permet pas cette action.';
 
+    /** Lets a page announce that its form will be refused. */
+    public static function refuses(string $route): bool
+    {
+        return config('app.demo') && ! in_array($route, self::ALLOWED, true);
+    }
+
     public function handle(Request $request, Closure $next)
     {
         if (! config('app.demo')) {

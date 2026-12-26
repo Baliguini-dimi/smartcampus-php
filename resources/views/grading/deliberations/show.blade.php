@@ -65,6 +65,7 @@
                 </tbody>
             </table>
             @if ($isOpen)
+                <x-demo-note route="deliberations.close" />
                 <form method="post" action="{{ route('deliberations.close', [$group, $semester]) }}" class="sheet space-y-4" data-confirm="Clôturer la délibération ? Les résultats seront figés.">
                     @csrf
                     <h2>Clôturer</h2>

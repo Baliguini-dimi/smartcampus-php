@@ -1,4 +1,5 @@
 <x-layouts.app title="Années et groupes">
+    <x-demo-note route="years.store" />
     @if ($years->isEmpty())
         <x-empty title="Aucune année pour le moment." class="mb-6">Créez la première année universitaire ci-dessous.</x-empty>
     @else

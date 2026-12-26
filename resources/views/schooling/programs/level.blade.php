@@ -1,4 +1,5 @@
 <x-layouts.app :title="$level->program->name.', '.$level->name" :back="route('programs.show', $level->program_id)">
+    @can('curriculum.manage')<x-demo-note route="units.store" />@endcan
     @foreach ($warnings as $semester => $credits)
         <p class="mb-4 border-l-4 border-warn bg-mist px-4 py-3">Semestre {{ $semester }} : {{ $credits }} crédits au lieu de 30. La saisie reste possible.</p>
     @endforeach

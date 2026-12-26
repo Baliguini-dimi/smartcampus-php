@@ -1,4 +1,5 @@
 <x-layouts.app :title="$student->exists ? 'Corriger le dossier' : 'Inscrire un étudiant'" :back="$student->exists ? route('students.show', $student) : route($application ? 'applications.index' : 'students.index')">
+    <x-demo-note route="students.store" />
     <form method="post" action="{{ $student->exists ? route('students.update', $student) : route('students.store') }}" class="max-w-2xl space-y-6">
         @csrf
         @if ($student->exists) @method('put') @endif

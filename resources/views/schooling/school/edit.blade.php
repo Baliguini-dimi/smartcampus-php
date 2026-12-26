@@ -1,4 +1,5 @@
 <x-layouts.app title="Réglages de l’école">
+    <x-demo-note route="school.update" />
     <div class="grid gap-6 lg:grid-cols-2">
         <form method="post" action="{{ route('school.update') }}" class="sheet space-y-4">@csrf @method('put')
             <h2>Coordonnées et couleurs</h2>

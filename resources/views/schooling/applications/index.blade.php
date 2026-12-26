@@ -1,4 +1,5 @@
 <x-layouts.app title="Préinscriptions">
+    <x-demo-note route="applications.update" />
     <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
         <x-field name="status" label="Statut" :options="$statuses" empty="Tous" :value="$status?->value" />
         <button class="btn btn-line">Filtrer</button>

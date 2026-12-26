@@ -1,4 +1,5 @@
 <x-layouts.app :title="$thread->subject" :back="route('threads.index')">
+    <x-demo-note route="threads.reply" />
     <p class="hint mb-4">Avec {{ $thread->members->where('user_id', '!=', $userId)->pluck('user.name')->implode(', ') }}.</p>
 
     <form method="post" action="{{ route('threads.reply', $thread) }}" class="sheet mb-6 max-w-2xl space-y-3">@csrf

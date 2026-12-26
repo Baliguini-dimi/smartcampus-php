@@ -1,4 +1,5 @@
 <x-layouts.app title="Créneaux et salles" :back="route('timetable.index')">
+    <x-demo-note route="timetable.store" />
     <div class="grid gap-6 lg:grid-cols-2">
         <section class="sheet"><h2>Nouveau créneau</h2>
             @if ($courses->isEmpty())

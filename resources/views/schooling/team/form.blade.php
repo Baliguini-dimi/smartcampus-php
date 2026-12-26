@@ -1,4 +1,5 @@
 <x-layouts.app :title="$member ? 'Modifier un compte' : 'Nouveau compte'" :back="route('team.index')">
+    <x-demo-note route="team.store" />
     <form method="post" action="{{ $member ? route('team.update', $member->id) : route('team.store') }}" class="sheet max-w-xl space-y-4">
         @csrf
         @if ($member) @method('put') @endif

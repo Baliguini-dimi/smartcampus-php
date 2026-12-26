@@ -47,6 +47,15 @@ class DemoTest extends TestCase
         $this->assertSame('École Test', $school->fresh()->name);
     }
 
+    public function test_a_page_announces_the_form_the_demo_refuses(): void
+    {
+        $this->enter($this->createMember($this->createSchool(), Role::Registrar));
+        $this->get(route('students.create'))->assertOk()->assertDontSee('n’enregistre rien');
+
+        config(['app.demo' => true]);
+        $this->get(route('students.create'))->assertOk()->assertSee('n’enregistre rien');
+    }
+
     public function test_dates_move_by_whole_weeks_and_only_in_the_demo(): void
     {
         $this->createSchool();

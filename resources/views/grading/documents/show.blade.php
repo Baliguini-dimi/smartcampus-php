@@ -1,4 +1,5 @@
 <x-layouts.app :title="'Documents de '.$student->fullName()">
+    <x-demo-note route="documents.issue" />
     <section class="sheet mb-6">
         <h2>Émettre</h2>
         <div class="flex flex-wrap gap-2">

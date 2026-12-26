@@ -1,5 +1,6 @@
 <x-layouts.app :title="$program->name" :back="route('programs.index')">
     @can('curriculum.manage')
+        <x-demo-note route="levels.store" />
         <x-slot:actions><a href="{{ route('programs.edit', $program) }}" class="btn btn-line">Modifier la filière</a></x-slot:actions>
     @endcan
 

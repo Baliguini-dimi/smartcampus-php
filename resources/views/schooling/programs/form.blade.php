@@ -1,4 +1,5 @@
 <x-layouts.app :title="$program->exists ? 'Modifier la filière' : 'Nouvelle filière'" :back="$program->exists ? route('programs.show', $program) : route('programs.index')">
+    <x-demo-note route="programs.store" />
     <form method="post" action="{{ $program->exists ? route('programs.update', $program) : route('programs.store') }}" class="sheet max-w-xl space-y-4">
         @csrf
         @if ($program->exists) @method('put') @endif
