@@ -43,12 +43,17 @@ return new class extends Migration
             $table->unsignedInteger('amount');
             $table->string('method', 20);
             $table->string('reference', 80)->nullable();
+            // Normalised copy of the reference, emptied on cancellation so the same transfer can be entered again.
+            $table->string('active_reference', 80)->nullable();
+            // One token per displayed form: sending it twice creates one receipt.
+            $table->string('submission_token', 40)->nullable();
             $table->timestamp('paid_at');
             $table->string('cancel_reason')->nullable();
             $table->timestamp('cancel_requested_at')->nullable();
             $table->timestamp('cancelled_at')->nullable();
             $table->unique(['school_id', 'receipt_sequence']);
-            $table->unique(['school_id', 'method', 'reference']);
+            $table->unique(['school_id', 'method', 'active_reference']);
+            $table->unique(['school_id', 'submission_token']);
             $table->index(['school_id', 'paid_at']);
         });
 
