@@ -1,6 +1,6 @@
 /* Keeps the interface, and the timetable and grades already opened, readable without a network.
    Finance, messages, files and lists of people are never stored. Signing out, or opening the sign-in page, erases the pages. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `shell-${VERSION}`;
 const PAGES = `pages-${VERSION}`;
 const OFFLINE = '/offline.html';

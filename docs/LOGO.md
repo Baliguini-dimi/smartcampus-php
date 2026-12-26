@@ -1,15 +1,17 @@
-# Trois pistes de logo
+# Logo
 
-En attendant un choix, le nom est écrit dans la police des titres et l'icône de l'application suit la piste 2. Couleurs : `#0B2B4F`, `#FFB347`, blanc.
+Choix de Dem's, le 26/12/2026 : l'arbre à palabres et son banc. L'arbre est le lieu où l'on se réunit, le banc celui où l'on étudie.
 
-1. **Le trait de craie.** Un rectangle marine, le tableau, traversé d'un seul trait ambre fait à la main. Le plus simple, lisible à 16 px.
-2. **Le toit et le cahier.** Un cahier ouvert dont les deux pages dessinent aussi un toit, avec un trait ambre dessous. Dit à la fois l'école et l'étude.
-3. **L'arbre à palabres.** Une couronne en un seul trait, un tronc, un banc. Le plus lié au lieu, le plus fragile en petit.
+L'image de départ vient d'un générateur d'images. Elle a été redessinée en SVG, avec les couleurs exactes du projet : `#0B2B4F`, `#FFB347` et blanc.
 
-## Texte pour un générateur d'images
+| Usage | Fichier |
+|---|---|
+| Fond clair | `public/brand/logo.svg` |
+| Fond marine ou photo sombre | `public/brand/logo-light.svg` |
+| Onglet du navigateur | `public/brand/icon.svg`, `public/favicon.ico` |
+| Application installée | `public/brand/icon-192.png`, `icon-512.png`, `icon-maskable.png` |
+| Dans les pages | `<x-logo />`, ou `<x-logo small />` sous 48 px |
 
-> Flat vector logo for a school management application called SmartCampus. [Idea]. Two colours only: deep navy #0B2B4F and amber #FFB347 on white. Even line weight, slightly hand-drawn like chalk, no gradient, no shadow, no text, no mascot, no graduation cap. Must stay readable at 32 pixels. Square format, centred, generous margin.
+Le nom s'écrit en Figtree à côté du symbole, jamais dans l'image. Ne pas changer les couleurs, ne pas ajouter d'ombre ni de dégradé.
 
-- Piste 1 : `a navy chalkboard rectangle crossed by a single amber chalk stroke`
-- Piste 2 : `an open notebook whose two pages also form the roof of a school, one amber line underneath`
-- Piste 3 : `a large shade tree drawn in one continuous line, with a bench under it`
+Avant un dépôt de marque, une recherche d'antériorité reste à faire.

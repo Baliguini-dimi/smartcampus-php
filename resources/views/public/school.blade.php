@@ -176,6 +176,7 @@
             <div class="md:col-span-2"><p class="font-title text-2xl">{{ $school->name }}</p><p class="mt-3 max-w-sm">{{ $school->description }}</p></div>
             <div><p class="font-title text-lg text-amber">Nous trouver</p><p class="mt-3">{{ $school->address }}<br>{{ $school->city }}</p>@if ($school->phone)<p>{{ $school->phone }}</p>@endif @if ($school->email)<p>{{ $school->email }}</p>@endif @if ($school->whatsapp)<a class="inline-flex min-h-11 items-center text-white" href="https://wa.me/{{ preg_replace('/\D/', '', $school->whatsapp) }}" rel="noopener">Écrire sur WhatsApp</a>@endif</div>
             <div><p class="font-title text-lg text-amber">Liens utiles</p><a class="mt-1 flex min-h-11 items-center text-white" href="#formations">Formations</a><a class="flex min-h-11 items-center text-white" href="{{ route('login') }}">Espace étudiants, parents et personnel</a><p class="text-sm">Un document à contrôler ? Scannez son code QR.</p></div>
+            <p class="flex items-center gap-3 border-t border-navy-light pt-6 text-sm md:col-span-4"><x-logo small class="h-8" />Espaces de travail gérés avec SmartCampus</p>
         </div>
     </footer>
     <a href="#preinscription" data-sticky class="btn btn-accent fixed inset-x-4 bottom-4 z-20 border-2 border-navy md:hidden">Se préinscrire</a>

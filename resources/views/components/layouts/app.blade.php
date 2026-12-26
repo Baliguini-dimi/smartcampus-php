@@ -7,7 +7,7 @@
     <div x-data="menu" class="md:grid md:min-h-screen md:grid-cols-[15rem_1fr]" @keydown.escape.window="open = false">
         <nav aria-label="Menu principal" class="bg-navy-deep text-white no-print max-md:fixed max-md:inset-0 max-md:z-40 max-md:overflow-y-auto max-md:pb-24" :class="open || 'max-md:hidden'">
             <div class="flex items-center justify-between gap-3 px-5 py-5">
-                <a href="{{ route('dashboard') }}" class="flex min-h-11 items-center gap-3 font-title text-xl text-white no-underline"><span class="tile !size-9"><x-icon name="school" /></span>{{ isset($school) ? $school->short_name : 'SmartCampus' }}</a>
+                <a href="{{ route('dashboard') }}" class="flex min-h-11 items-center gap-3 font-title text-xl text-white no-underline"><x-logo small class="h-8" />{{ isset($school) ? $school->short_name : 'SmartCampus' }}</a>
                 <button type="button" class="min-h-11 px-2 underline md:hidden" @click="open = false">Fermer</button>
             </div>
             <ul class="px-3">

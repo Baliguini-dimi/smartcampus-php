@@ -34,6 +34,7 @@ Figtree pour les titres (graisse 800) et le texte. Une seule police variable, h�
 - Traits plutôt qu'ombres. Boutons en pilule, champs et cartes arrondis.
 - `sheet` : carte blanche arrondie, bordure fine. `tile` : icône marine sur un carré ambre.
 - `page-corner` : grande forme arrondie avec un coin droit. Photos, formations, formulaire et bandeau d'accueil.
+- Logo : l’arbre et le banc, `components/logo.blade.php`. Version au trait à partir de 48 px, couronne pleine en dessous. Marine sur fond clair, blanc sur fond marine, banc toujours ambre. Fichiers dans `public/brand/`.
 - Icônes dessinées pour le projet, trait de 1,75, dans `components/icon.blade.php`.
 
 ## Téléphone d'abord
