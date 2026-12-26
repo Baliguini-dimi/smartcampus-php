@@ -59,10 +59,13 @@
     </section>
 
     @if ($canManage)
+        <div class="mt-6"><x-demo-note route="files.store" /></div>
         <section class="sheet mt-6"><h2>Pièces du dossier</h2>
             <ul class="mb-4">
                 @foreach ($fileKinds as $kind => $label)
                     @php($file = $student->files->firstWhere('kind', $kind))
+                    {{-- Only the students sent by the State have this paper. --}}
+                    @continue($kind === 'assignment' && ! $file && ! $student->enrolments->contains(fn ($enrolment) => $enrolment->kind === \App\Enums\EnrolmentKind::Assigned))
                     <li class="flex min-h-11 flex-wrap items-center justify-between gap-3 border-b border-line">
                         <span>{{ $label }} :
                             @if ($file)reçue le {{ $file->received_at?->format('d/m/Y') }}@else manquante @endif

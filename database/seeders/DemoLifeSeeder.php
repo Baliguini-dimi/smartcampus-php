@@ -3,9 +3,12 @@
 namespace Database\Seeders;
 
 use App\Enums\Decision;
+use App\Enums\PaymentMethod;
 use App\Models\AcademicYear;
+use App\Models\ActivityLog;
 use App\Models\Announcement;
 use App\Models\Application;
+use App\Models\CashSession;
 use App\Models\Deliberation;
 use App\Models\Enrolment;
 use App\Models\Payment;
@@ -14,6 +17,7 @@ use App\Models\Thread;
 use App\Models\TimetableSlot;
 use App\Models\User;
 use App\Services\Grading\ResultService;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 
 /** Juries, notices, messages and requests of the demo school. The juries use the real calculation. */
@@ -27,6 +31,8 @@ class DemoLifeSeeder extends Seeder
         $this->notices($by('director'), $by('registrar'), $by('program_head'));
         $this->requests();
         $this->messages($by('teacher'), $by('student'), $by('guardian'), $by('registrar'));
+
+        $this->cash($by('accountant'));
 
         // One cancellation waits for a second person.
         Payment::orderByDesc('paid_at')->skip(12)->firstOrFail()->forceFill([
@@ -49,9 +55,13 @@ class DemoLifeSeeder extends Seeder
             $semester->update(['closed_at' => null]);
 
             foreach ($year->groups()->get() as $group) {
-                $results->close($group, $semester->fresh(), 1, [
-                    'held_on' => $semester->starts_on->copy()->addWeeks(20)->toDateString(), 'jury' => 'Hélène Aka-Assi, présidente', 'notes' => null,
+                $heldOn = CarbonImmutable::parse($semester->starts_on)->addWeeks(20);
+                $jury = $results->close($group, $semester->fresh(), 1, [
+                    'held_on' => $heldOn->toDateString(), 'jury' => 'Hélène Aka-Assi, présidente', 'notes' => null,
                 ], true, $director);
+                // The jury signed that day, not the day this data is built.
+                $jury->forceFill(['closed_at' => $heldOn->setTime(17, 0)])->save();
+                ActivityLog::where('action', 'deliberation.close')->latest('id')->limit(1)->toBase()->update(['created_at' => $heldOn->setTime(17, 0)]);
             }
 
             $semester->update(['closed_at' => $closed[1][$semester->id]]);
@@ -63,6 +73,25 @@ class DemoLifeSeeder extends Seeder
         $last = Program::with('levels')->get()->map(fn (Program $program) => $program->levels->sortBy('position')->last()->id);
         $failed = Deliberation::with('results')->get()->flatMap->results->where('decision', '!=', Decision::Validated)->pluck('student_id')->unique();
         Enrolment::where('academic_year_id', $year->id)->whereIn('level_id', $last)->whereNotIn('student_id', $failed)->update(['status' => 'graduated']);
+    }
+
+    /** One cash session for each recent day with cash receipts. One of them has a gap, explained. */
+    private function cash(User $accountant): void
+    {
+        $days = Payment::where('method', PaymentMethod::Cash)->where('paid_at', '<', today())->orderByDesc('paid_at')->get()
+            ->groupBy(fn (Payment $payment) => $payment->paid_at->toDateString())->take(12)->reverse()->values();
+
+        foreach ($days as $i => $payments) {
+            $day = CarbonImmutable::parse($payments[0]->paid_at)->startOfDay();
+            $expected = 20000 + (int) $payments->sum('amount');
+            $gap = $i === $days->count() - 4 ? 2000 : 0;
+            $session = (new CashSession)->forceFill([
+                'user_id' => $accountant->id, 'opened_at' => $day->setTime(7, 45), 'closed_at' => $day->setTime(17, 15), 'opening_amount' => 20000,
+                'expected_amount' => $expected, 'counted_amount' => $expected - $gap, 'note' => $gap ? 'Erreur de monnaie rendue, signalée à la direction' : null,
+            ]);
+            $session->save();
+            Payment::whereKey($payments->modelKeys())->update(['cash_session_id' => $session->id]);
+        }
     }
 
     private function notices(User $director, User $registrar, User $head): void

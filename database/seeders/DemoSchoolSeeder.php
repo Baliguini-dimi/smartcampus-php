@@ -24,6 +24,9 @@ class DemoSchoolSeeder extends Seeder
 
     private string $password;
 
+    /** @var array<int, true> students whose assignment paper is in the file */
+    private array $assigned = [];
+
     /** @var array<string, int> next id by table: rows are inserted in blocks */
     private array $ids = [];
 
@@ -307,9 +310,15 @@ class DemoSchoolSeeder extends Seeder
             'phone' => '+225 05 00 00 '.sprintf('%02d %02d', mt_rand(0, 99), mt_rand(0, 99)), 'emergency_name' => $this->person()[0], 'emergency_phone' => '+225 01 00 00 '.sprintf('%02d %02d', mt_rand(0, 99), mt_rand(0, 99)),
         ]);
 
-        foreach (['Pièce d’identité', 'Diplôme ou attestation', 'Relevés de notes'] as $kind) {
+        foreach (['id_document', 'diploma', 'transcript'] as $kind) {
             // About one file in ten is incomplete.
             if (mt_rand(0, 99) < 96) {
+                $this->add('student_files', ['student_id' => $id, 'kind' => $kind, 'received_at' => $year['start']]);
+            }
+        }
+
+        foreach (['birth_certificate' => 17, 'photo' => 23] as $kind => $missingEvery) {
+            if ($id % $missingEvery !== 0) {
                 $this->add('student_files', ['student_id' => $id, 'kind' => $kind, 'received_at' => $year['start']]);
             }
         }
@@ -330,6 +339,13 @@ class DemoSchoolSeeder extends Seeder
             'kind' => $isAssigned ? 'affecte' : 'non_affecte', 'has_scholarship' => $hasScholarship, 'status' => $status,
             'discount' => $discount, 'discount_reason' => $hasScholarship ? 'Bourse de l’école' : null, 'enrolled_on' => $start->subDays(mt_rand(1, 20))->toDateString(),
         ]);
+
+        // Paper given by the State to the students it sends. One in nine is still expected.
+        if ($isAssigned && $student['id'] % 9 !== 0 && ! isset($this->assigned[$student['id']])) {
+            $this->assigned[$student['id']] = true;
+            $this->add('student_files', ['student_id' => $student['id'], 'kind' => 'assignment', 'received_at' => $start]);
+        }
+
         $isPast = $start->addWeeks(45)->isBefore($this->now);
         // Good payers, late payers, and people in real difficulty.
         $profile = mt_rand(0, 99);
