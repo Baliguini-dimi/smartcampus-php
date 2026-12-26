@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import grades from './grades';
 import attendance from './attendance';
+import { forgetDrafts } from './drafts';
 
 // Page data is written as JSON in the page, so no inline script is needed.
 const read = (id) => JSON.parse(document.getElementById(id).textContent);
@@ -20,7 +21,10 @@ document.addEventListener('submit', (event) => {
     if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) { event.preventDefault(); return; }
     if (form.method === 'post' && !event.defaultPrevented) {
         // The next person on this device must not read the pages kept for reading offline.
-        if (form.dataset.logout !== undefined) navigator.serviceWorker?.controller?.postMessage('forget');
+        if (form.dataset.logout !== undefined) {
+            navigator.serviceWorker?.controller?.postMessage('forget');
+            forgetDrafts();
+        }
         setTimeout(() => form.querySelectorAll('button:not([type="button"])').forEach((button) => { button.disabled = true; }));
     }
 });

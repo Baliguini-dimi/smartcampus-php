@@ -63,7 +63,11 @@ export default (page) => {
         next(field) {
             const fields = [...this.$root.querySelectorAll('input[data-score]:not(:disabled)')];
             const following = fields[fields.indexOf(field) + 1];
-            if (following) following.focus(); else field.blur();
+            if (!following) { field.blur(); return; }
+            // Selected, so that typing replaces the old mark; centred, so that the save bar never hides it.
+            following.focus({ preventScroll: true });
+            following.select();
+            following.scrollIntoView({ block: 'center' });
         },
 
         async save() {

@@ -29,6 +29,7 @@ class Navigation
         ['Impayés', 'arrears.index', Permission::ViewFinance, 'alert'],
         ['Caisse', 'cash.index', Permission::ViewFinance, 'drawer'],
         ['Mes documents', 'record.documents', Permission::ViewOwnRecord, 'file'],
+        ['Accès des parents', 'guardians.index', Permission::ViewOwnRecord, 'people'],
         ['Annonces', 'announcements.index', null, 'megaphone'],
         ['Messages', 'threads.index', null, 'message'],
         ['Équipe', 'team.index', Permission::ManageTeam, 'people'],
@@ -46,6 +47,7 @@ class Navigation
             $isAllowed = $permission === null ? (! $user->role->isPlatform() || $route === 'dashboard') : $user->hasPermission($permission);
 
             if ($isAllowed && Route::has($route)) {
+                $label = $route === 'payments.index' && ! $user->hasPermission(Permission::CollectPayments) ? 'Paiements' : $label;
                 $group = str_contains($route, '.') ? strstr($route, '.', true).'.*' : $route;
                 $items[] = [
                     'label' => $label, 'route' => $route, 'icon' => $icon,

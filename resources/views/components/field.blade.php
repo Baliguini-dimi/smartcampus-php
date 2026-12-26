@@ -4,7 +4,7 @@
 @php($current = $type === 'password' ? null : old($name, $value))
 @php($describe = trim(($hint ? "$id-hint " : '').($error ? "$id-error" : '')))
 <div>
-    <label for="{{ $id }}" class="label">{{ $label }}@unless ($required) <span class="font-normal">(facultatif)</span>@endunless</label>
+    <label for="{{ $id }}" class="label">{{ $label }}@unless ($required) <span class="optional font-normal">(facultatif)</span>@endunless</label>
     @if ($options !== null)
         <select id="{{ $id }}" name="{{ $name }}" @required($required) @if ($error) aria-invalid="true" @endif @if ($describe) aria-describedby="{{ $describe }}" @endif {{ $attributes->class('input') }}>
             @if ($empty !== null)<option value="">{{ $empty }}</option>@endif

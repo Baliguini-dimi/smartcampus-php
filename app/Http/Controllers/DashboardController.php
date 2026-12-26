@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Dashboard\DashboardService;
 use App\Support\CurrentSchool;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     /** One entrance for everybody, one screen per role. */
-    public function __invoke(Request $request, CurrentSchool $current)
+    public function __invoke(Request $request, CurrentSchool $current, DashboardService $dashboard)
     {
         $user = $request->user();
 
@@ -20,6 +21,6 @@ class DashboardController extends Controller
         $current->set($user->school);
         view()->share('school', $user->school);
 
-        return view('dashboard.index', ['user' => $user]);
+        return view('dashboard.index', ['user' => $user] + $dashboard->for($user));
     }
 }

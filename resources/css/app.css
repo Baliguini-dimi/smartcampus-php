@@ -29,6 +29,8 @@
     .input { @apply block min-h-11 w-full rounded-sm border-2 border-muted bg-white px-3 py-2 text-base text-ink; }
     .input[aria-invalid='true'] { @apply border-bad; }
     .label { @apply mb-1 block text-sm font-bold; }
+    /* Filters are always optional: no need to say it. */
+    form[method='get'] .optional { display: none; }
     .hint { @apply mt-1 text-sm text-ink; }
     .frame { @apply mx-auto w-full max-w-6xl px-4 md:px-8; }
 

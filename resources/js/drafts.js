@@ -8,6 +8,11 @@ export function draft(key) {
     };
 }
 
+/** Marks left on a shared phone must not be readable after signing out. */
+export function forgetDrafts() {
+    try { Object.keys(localStorage).filter((name) => name.startsWith('draft:')).forEach((name) => localStorage.removeItem(name)); } catch { /* storage refused */ }
+}
+
 /** Sends JSON. Answers { ok, status, data }, and status 0 when the network is missing. */
 export async function send(url, body, method = 'POST') {
     try {

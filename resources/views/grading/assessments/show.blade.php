@@ -51,12 +51,12 @@
             </ol>
             <p class="hint mt-3">Absent compte 0. Absent justifié laisse la note à compléter.</p>
 
-            <div class="sticky bottom-[4.5rem] z-20 mt-4 border-t-2 border-navy bg-white py-3 md:bottom-0">
-                <p class="mb-2 font-bold" aria-live="polite"><span x-text="filled">0</span> sur {{ $students->count() }} saisies</p>
+            <div class="sticky bottom-[4.5rem] z-20 mt-4 border-t-2 border-navy bg-white py-2 md:bottom-0">
+                <p class="mb-1 text-sm font-bold" aria-live="polite"><span x-text="filled">0</span> sur {{ $students->count() }} saisies</p>
                 <p x-cloak x-show="message" x-text="message" role="status" class="mb-2 text-sm"></p>
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" class="btn btn-line" @click="save()" :disabled="busy">Enregistrer</button>
-                    <button type="button" class="btn btn-main" @click="submit()" :disabled="busy">Envoyer à la validation</button>
+                <div class="flex gap-2">
+                    <button type="button" class="btn btn-line max-md:px-3" @click="save()" :disabled="busy">Enregistrer</button>
+                    <button type="button" class="btn btn-main max-md:flex-1 max-md:px-3" @click="submit()" :disabled="busy">Envoyer à la validation</button>
                 </div>
             </div>
             <form x-ref="send" method="post" action="{{ route('assessments.submit', $assessment) }}">@csrf</form>
