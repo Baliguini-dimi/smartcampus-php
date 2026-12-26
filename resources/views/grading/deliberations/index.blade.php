@@ -16,7 +16,7 @@
                         <li class="border-b border-line">
                             <a href="{{ route('deliberations.show', [$group, $semester, 'session' => $session]) }}" class="flex min-h-12 flex-wrap items-center justify-between gap-2 py-2">
                                 <span>Semestre {{ $semester->number }}, session {{ $session }}</span>
-                                @if ($closed->has("{$group->id}-{$semester->id}-$session"))<x-status tone="good">Close</x-status>@else<x-status>Ouverte</x-status>@endif
+                                @if ($closed->has("{$group->id}-{$semester->id}-$session"))<x-status tone="good">Close</x-status>@elseif ($semester->closed_at || $group->academicYear->closed_at)<x-status>Non tenue</x-status>@else<x-status>Ouverte</x-status>@endif
                             </a>
                         </li>
                     @endforeach

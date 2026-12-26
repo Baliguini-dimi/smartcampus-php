@@ -68,7 +68,9 @@ class DeliberationTest extends GradingTestCase
 
         $this->enter($this->director);
         $index()->assertSee('L1 A')->assertDontSee('Ancien groupe');
-        $index(['year' => $past])->assertSee('Ancien groupe')->assertDontSee('L1 A');
+        $index(['year' => $past])->assertSee('Ancien groupe')->assertSee('Ouverte')->assertDontSee('L1 A');
+        $this->inSchool($this->school, fn () => AcademicYear::whereKey($past)->update(['closed_at' => now()]));
+        $index(['year' => $past])->assertSee('Non tenue')->assertDontSee('Ouverte');
         $index(['state' => 'open'])->assertSee('L1 A');
         $index(['state' => 'closed'])->assertDontSee('L1 A');
         $this->close();
