@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Billing\PaymentMessageController;
 use App\Http\Middleware\EnsureActiveAccount;
 use App\Http\Middleware\EnsureSubscription;
 use App\Http\Middleware\EnsureTwoFactor;
@@ -11,12 +12,15 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        // Outside the web group: the payment provider has no session and no form token.
+        then: fn () => Route::post('paystack/messages', PaymentMessageController::class)->middleware('throttle:120,1')->name('billing.messages'),
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([

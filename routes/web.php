@@ -13,6 +13,8 @@ Route::middleware(['auth', 'two-factor'])->group(function () {
     Route::put('profil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
+Route::middleware(['auth', 'two-factor', 'school'])->prefix('espace')->group(__DIR__.'/billing.php');
+
 // Everything a school does. The order matters: the school is known, then its data is read.
 Route::middleware(['auth', 'two-factor', 'school', 'subscription'])->prefix('espace')->group(function () {
     foreach (['schooling', 'grading', 'finance', 'communication'] as $module) {
