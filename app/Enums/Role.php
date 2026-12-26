@@ -46,7 +46,7 @@ enum Role: string
             self::PlatformAdmin => [Permission::ViewPlatform, Permission::ManagePlatform],
             self::Support => [Permission::ViewPlatform],
             self::Director => [
-                Permission::ManageSchool, Permission::ManageTeam, Permission::ViewActivity,
+                Permission::ManageSchool, Permission::ManageTeam, Permission::ViewActivity, Permission::ManageBilling,
                 Permission::ManageCurriculum, Permission::ViewCurriculum,
                 Permission::ViewStudents, Permission::ManageStudents, Permission::ManageTimetable,
                 Permission::ViewAttendance, Permission::JustifyAbsences, Permission::IssueDocuments,

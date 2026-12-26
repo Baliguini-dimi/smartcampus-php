@@ -10,6 +10,7 @@ enum Permission: string
     case ManageSchool = 'school.manage';
     case ManageTeam = 'team.manage';
     case ViewActivity = 'activity.view';
+    case ManageBilling = 'billing.manage';
 
     case ManageCurriculum = 'curriculum.manage';
     case ViewCurriculum = 'curriculum.view';

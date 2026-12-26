@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 class School extends Model
 {
@@ -28,6 +29,8 @@ class School extends Model
     protected $casts = [
         'settings' => 'array',
         'subscription_expires_on' => 'date',
+        'trial_ends_on' => 'date',
+        'is_pilot' => 'boolean',
         'is_active' => 'boolean',
     ];
 
@@ -47,8 +50,38 @@ class School extends Model
         return $this->hasMany(User::class);
     }
 
+    /** Read-only from here: the last day has passed, and the days of grace too. */
     public function isExpired(): bool
     {
-        return $this->subscription_expires_on?->isBefore(today()) ?? false;
+        return $this->readOnlyFrom()?->lessThanOrEqualTo(today()) ?? false;
+    }
+
+    public function isInGrace(): bool
+    {
+        return ! $this->isExpired() && ($this->subscription_expires_on?->isBefore(today()) ?? false);
+    }
+
+    /** Still on the free days given at the opening, nothing paid yet. */
+    public function isOnTrial(): bool
+    {
+        return ! $this->isExpired() && $this->trial_ends_on !== null && $this->trial_ends_on->equalTo($this->subscription_expires_on);
+    }
+
+    public function readOnlyFrom(): ?Carbon
+    {
+        return $this->subscription_expires_on?->copy()->addDays(config('billing.grace_days') + 1);
+    }
+
+    /** Without an end date there is nothing to renew. */
+    public function canRenew(): bool
+    {
+        return $this->subscription_expires_on !== null
+            && ($this->isOnTrial() || $this->subscription_expires_on->lessThanOrEqualTo(today()->addDays(config('billing.renewal_days'))));
+    }
+
+    /** No day is lost by paying early, none is billed while the school was read-only. */
+    public function nextPeriodStart(): Carbon
+    {
+        return $this->subscription_expires_on === null || $this->isExpired() ? today() : $this->subscription_expires_on->copy()->addDay();
     }
 }

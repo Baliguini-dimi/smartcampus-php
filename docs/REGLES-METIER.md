@@ -122,6 +122,19 @@ Aucun modèle officiel ivoirien trouvé. Champs réglables, à faire valider par
 - Testés en secours : « Institut Supérieur des Balisiers » et « des Frangipaniers », rien trouvé. À écarter : « des Fromagers », trop proche de l'Institut Supérieur Le Fromager, qui existe.
 - Limite : registre officiel des établissements agréés et registre des noms commerciaux non consultés.
 
+## Abonnement des écoles (validé par Dem's le 27/12/2026)
+
+Réglages dans `config/billing.php`. Choix et limites : `docs/decisions/0003-abonnements-et-paystack.md`.
+
+- Prix : 2 500 F CFA par étudiant au statut « Inscrit » dans l'année en cours, pour 12 mois. Minimum : 100 étudiants, soit 250 000 F. Mise en service : 100 000 F sur la première facture payée.
+- École pilote : 1 500 F la première année payée. Le minimum de 100 étudiants donne alors 150 000 F.
+- Le montant est figé à la création de la facture, même si le nombre d'étudiants change.
+- Paiement en une fois (12 mois) ou en 3 tranches (4 mois chacune). La mise en service est dans la première tranche.
+- Essai gratuit : 30 jours à l'ouverture d'une école. Payer pendant l'essai ne le raccourcit pas.
+- Après le dernier jour : 7 jours de délai, puis lecture seule. Aucune donnée n'est effacée, et la direction peut toujours payer.
+- Renouvellement possible 60 jours avant la fin. Après une période en lecture seule, la nouvelle période commence le jour du paiement.
+- Un paiement en double, d'un autre montant ou sur une facture annulée n'ouvre rien : il est marqué « À vérifier » pour la plateforme.
+
 ## Non vérifié
 
 - Directive UEMOA 03/2007 (citée par L et M, non lue), textes CAMES et REESAO (non lus) : aucune valeur n'en est tirée.

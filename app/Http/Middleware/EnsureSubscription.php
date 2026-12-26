@@ -15,7 +15,7 @@ class EnsureSubscription
             return $next($request);
         }
 
-        $message = 'L’abonnement de l’école est terminé. Les données restent lisibles, mais plus rien ne peut être modifié.';
+        $message = 'L’abonnement de l’école est terminé. Les données restent lisibles, mais plus rien ne peut être modifié. La direction peut le renouveler dans « Abonnement ».';
 
         return $request->expectsJson() ? response()->json(['message' => $message], 402) : back()->withErrors(['subscription' => $message]);
     }
