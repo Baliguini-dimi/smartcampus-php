@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Controllers\Public;
+
+use App\Enums\EnrolmentStatus;
+use App\Enums\Role;
+use App\Http\Controllers\Controller;
+use App\Models\AcademicYear;
+use App\Models\Announcement;
+use App\Models\Enrolment;
+use App\Models\Program;
+use App\Models\School;
+use App\Support\CurrentSchool;
+
+class SiteController extends Controller
+{
+    public function __construct(private CurrentSchool $current) {}
+
+    /** The first open school is the front page. An installation without any school shows the sign-in page. */
+    public function home()
+    {
+        $school = School::where('is_active', true)->orderBy('id')->first();
+
+        if (! $school) {
+            return redirect()->route('login');
+        }
+
+        $this->current->set($school);
+
+        return $this->page($school);
+    }
+
+    public function show()
+    {
+        return $this->page($this->current->get());
+    }
+
+    private function page(School $school)
+    {
+        view()->share('school', $school);
+        $programs = Program::where('is_open', true)->with(['levels' => fn ($query) => $query->orderBy('position')])->orderBy('name')->get();
+        $year = AcademicYear::where('is_current', true)->with(['semesters' => fn ($query) => $query->orderBy('number')])->first();
+
+        return view('public.school', [
+            'school' => $school,
+            'programs' => $programs->sortBy(fn (Program $program) => array_search($program->cycle->value, ['bts', 'licence', 'master'], true))->values(),
+            'lowestFee' => $programs->flatMap->levels->where('annual_fee', '>', 0)->min('annual_fee'),
+            'year' => $year,
+            'students' => $year ? Enrolment::where('academic_year_id', $year->id)->where('status', EnrolmentStatus::Confirmed)->count() : 0,
+            'teachers' => $school->users()->whereIn('role', [Role::Teacher, Role::ProgramHead])->where('is_active', true)->count(),
+            'news' => Announcement::where('is_public', true)->where('published_at', '<=', now())
+                ->where(fn ($query) => $query->whereNull('expires_on')->orWhere('expires_on', '>=', today()))
+                ->latest('published_at')->limit(3)->get(),
+        ]);
+    }
+}
