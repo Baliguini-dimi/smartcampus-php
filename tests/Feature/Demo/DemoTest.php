@@ -58,6 +58,7 @@ class DemoTest extends TestCase
 
     public function test_dates_move_by_whole_weeks_and_only_in_the_demo(): void
     {
+        $this->needsSqlite();
         $this->createSchool();
         $year = fn () => DB::table('academic_years')->value('starts_on');
         $before = Carbon::parse($year());
@@ -79,6 +80,7 @@ class DemoTest extends TestCase
 
     public function test_weekly_lessons_do_not_collide_while_moving(): void
     {
+        $this->needsSqlite();
         $school = $this->createSchool();
         $this->inSchool($school, function () {
             $course = Course::firstOrFail();
@@ -92,6 +94,29 @@ class DemoTest extends TestCase
 
         $this->artisan('demo:refresh')->assertSuccessful();
         $this->assertSame(9, DB::table('class_sessions')->distinct()->count('held_on'));
+    }
+
+    /** The dates of a real school must never move, even if someone turns the demo mode on by mistake. */
+    public function test_dates_never_move_on_the_engine_of_a_real_school(): void
+    {
+        if (DB::getDriverName() === 'sqlite') {
+            $this->markTestSkipped('Runs on MySQL only.');
+        }
+
+        $this->createSchool();
+        $before = DB::table('academic_years')->value('starts_on');
+        config(['app.demo' => true]);
+        $this->travel(5)->weeks();
+
+        $this->artisan('demo:refresh')->assertFailed();
+        $this->assertSame($before, DB::table('academic_years')->value('starts_on'));
+    }
+
+    private function needsSqlite(): void
+    {
+        if (DB::getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('demo:refresh only works on the SQLite demo.');
+        }
     }
 
     public function test_errors_are_written_in_french(): void
