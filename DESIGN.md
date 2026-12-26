@@ -25,7 +25,7 @@ Figtree pour les titres (graisse 800) et le texte. Une seule police variable, h�
 ## Photos
 
 - Composant `x-photo` : il affiche `public/photos/<nom>.webp`, ou le dessin placé dedans si le fichier manque.
-- `public/photos` est exclu de Git : ces photos montrent de vraies personnes. Rien en ligne sans l'accord des personnes et des photographes.
+- Les photos publiées montrent Dem's et des collègues, avec leur accord, confirmé le 27 décembre 2026. `ceremony`, `life-1` et `life-6` restent hors de Git : l'accord des personnes et du photographe n'est pas confirmé.
 - Texte sur photo : toujours un voile (`veil`) ou un aplat marine.
 - Ne jamais associer une photo à un étudiant fictif, à une note ou à une dette.
 

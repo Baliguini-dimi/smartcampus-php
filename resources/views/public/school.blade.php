@@ -14,7 +14,7 @@
         <div class="frame flex min-h-16 items-center justify-between gap-4 py-2 md:min-h-20">
             <a href="{{ route('public.school', $school) }}" class="flex min-h-11 items-center gap-3 font-title text-lg leading-tight text-navy no-underline md:text-xl"><span class="tile max-md:hidden"><x-icon name="school" class="size-6" /></span>{{ $school->name }}</a>
             <nav aria-label="Site de l’école" class="flex items-center gap-6 font-bold">
-                @foreach (array_filter(['formations' => 'Formations', 'campus' => is_file(public_path('photos/life-1.webp')) ? 'Campus' : null, 'questions' => 'Questions']) as $anchor => $label)<a href="#{{ $anchor }}" class="hidden min-h-11 items-center text-navy no-underline hover:underline md:inline-flex">{{ $label }}</a>@endforeach
+                @foreach (array_filter(['formations' => 'Formations', 'campus' => is_file(public_path('photos/team.webp')) ? 'Campus' : null, 'questions' => 'Questions']) as $anchor => $label)<a href="#{{ $anchor }}" class="hidden min-h-11 items-center text-navy no-underline hover:underline md:inline-flex">{{ $label }}</a>@endforeach
                 <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center whitespace-nowrap text-navy md:hidden">Mon espace</a>
                 <a href="#preinscription" class="btn btn-accent max-md:hidden">Se préinscrire</a>
             </nav>
@@ -103,13 +103,14 @@
             </div>
         </section>
 
-        @if (is_file(public_path('photos/life-1.webp')))
+        @if (is_file(public_path('photos/team.webp')))
             <section id="campus" class="scroll-mt-20 py-section">
                 <div class="frame">
                     <div class="page-corner" data-enter><x-photo name="team" class="h-44 w-full object-[50%_20%] md:h-[30rem]" alt="Groupe d’étudiants en costume bleu, dans un amphithéâtre" /></div>
                     <h2 class="mt-8 text-3xl md:mt-20 md:text-5xl">La vie sur le campus</h2>
                     <div class="mt-6 columns-2 md:mt-10 gap-3 md:columns-3 md:gap-5">
                         @foreach (['life-1' => ['Entraînement de football', 'h-28 md:h-64'], 'life-4' => ['Cours en amphithéâtre', 'h-40 md:h-96'], 'life-3' => ['Étudiants pendant un cours', 'h-52 md:h-96 max-md:hidden'], 'life-5' => ['Bâtiment à façade vitrée', 'h-36 md:h-64 max-md:hidden'], 'life-6' => ['Cérémonie de remise des diplômes', 'h-40 md:h-64'], 'faq' => ['Exposé jugé par un jury', 'h-28 md:h-96']] as $photo => [$alt, $size])
+                            @continue(! is_file(public_path("photos/$photo.webp")))
                             <div class="page-corner mb-3 break-inside-avoid md:mb-5" data-enter><x-photo :name="$photo" :alt="$alt" class="w-full {{ $size }}" /></div>
                         @endforeach
                     </div>

@@ -19,5 +19,5 @@ Statut : acceptés par défaut le 26 décembre 2026, à relire par Dem's. Chacun
 | Absences | L'alerte compte les heures non justifiées. Un retard est noté à part. | Règle simple à expliquer. |
 | Accès d'un parent | Fermé tant que l'étudiant majeur n'a pas accepté. Une date de naissance inconnue compte comme majeur. | Protection des données par défaut. |
 | Relance d'un impayé | Envoyée à l'étudiant. Son contact d'urgence n'est utilisé que pour un mineur. | La dette d'un adulte ne regarde que lui. |
-| Photos du site | Photos du dossier de Dem's en local, hors de Git. Les dessins les remplacent si elles manquent. | Dem's veut le style d'Eduka Home 3 ; les personnes visibles n'ont pas encore donné leur accord pour une mise en ligne. |
+| Photos du site | 19 photos publiées le 27 décembre 2026. Trois restent hors de Git, avec un dessin ou rien à leur place. | Dem's et ses collègues ont donné leur accord. Il reste à confirmer pour l'équipe de football et la cérémonie. |
 | Page d'accueil | L'adresse principale montre la première école active. | Une démo doit s'ouvrir sur quelque chose de concret. |
