@@ -1,0 +1,16 @@
+{
+  "name": "SmartCampus",
+  "short_name": "SmartCampus",
+  "description": "Notes, emploi du temps, absences et frais de scolarité.",
+  "lang": "fr",
+  "start_url": "/espace",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B2B4F",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
