@@ -195,6 +195,16 @@ class CircuitTest extends GradingTestCase
         $this->assertSame(AssessmentStatus::Validated, $this->inSchool($this->school, fn () => $validated->fresh()->status));
     }
 
+    public function test_the_reviewer_reads_a_summary_before_the_list(): void
+    {
+        [$a, $b, $c, $d] = array_map(fn ($name) => $this->student($name)->id, ['Abo', 'Bamba', 'Coulibaly', 'Diallo']);
+        $assessment = $this->assessment($this->course, 'exam', [$a => 800, $b => 1500, $c => 'absent'], 'submitted');
+
+        $this->enter($this->director)->get(route('validation.show', $assessment))->assertOk()->assertViewHas('summary', [
+            'Moyenne des présents' => '11,50', 'Note la plus basse' => '8,00', 'Note la plus haute' => '15,00', 'Absents' => '1', 'Sans note' => '1',
+        ]);
+    }
+
     public function test_another_school_finds_nothing(): void
     {
         $student = $this->student();

@@ -1,4 +1,11 @@
 <x-layouts.app title="Délibérations">
+    <form method="get" class="mb-6 grid items-end gap-3 md:grid-cols-[1fr_1fr_1fr_auto]">
+        <x-field name="year" label="Année" :options="$years" :value="$yearId" />
+        <x-field name="program" label="Filière" :options="$programs" empty="Toutes" :value="$filters['program'] ?? null" />
+        <x-field name="state" label="État" :options="['open' => 'À délibérer', 'closed' => 'Première session close']" empty="Tous" :value="$filters['state'] ?? null" />
+        <button class="btn btn-line">Filtrer</button>
+    </form>
+
     @forelse ($groups as $group)
         <section class="sheet mb-5">
             <h2>{{ $group->level->program->name }}, {{ $group->name }}</h2>
@@ -17,7 +24,7 @@
             </ul>
         </section>
     @empty
-        <x-empty title="Aucun groupe"><p>Aucun groupe pour l’année en cours.</p></x-empty>
+        <x-empty title="Aucun groupe"><p>Aucun groupe ne correspond à ces filtres.</p></x-empty>
     @endforelse
     {{ $groups->links() }}
 </x-layouts.app>

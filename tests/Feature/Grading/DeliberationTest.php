@@ -4,8 +4,10 @@ namespace Tests\Feature\Grading;
 
 use App\Enums\Decision;
 use App\Enums\Role;
+use App\Models\AcademicYear;
 use App\Models\Assessment;
 use App\Models\Course;
+use App\Models\Level;
 use App\Models\Program;
 use App\Models\SemesterResult;
 use App\Models\Subject;
@@ -51,6 +53,28 @@ class DeliberationTest extends GradingTestCase
         $pdf = $this->get(route('deliberations.minutes', $result->deliberation_id))->assertOk();
         $this->assertStringStartsWith('%PDF', $pdf->getContent());
         $this->post($this->closeUrl(), $this->form())->assertSessionHasErrors('deliberation');
+    }
+
+    public function test_the_list_keeps_earlier_years_and_filters_by_state(): void
+    {
+        $this->markAll([$this->student()->id => 1400]);
+        $this->inSchool($this->school, function () {
+            $past = AcademicYear::create(['label' => '2025-2026', 'starts_on' => today()->subMonths(15), 'ends_on' => today()->subMonths(5)]);
+            $past->semesters()->create(['number' => 1, 'starts_on' => today()->subMonths(15), 'ends_on' => today()->subMonths(10)]);
+            Level::firstOrFail()->groups()->create(['academic_year_id' => $past->id, 'name' => 'Ancien groupe']);
+        });
+        $past = $this->inSchool($this->school, fn () => AcademicYear::where('label', '2025-2026')->value('id'));
+        $index = fn (array $query = []) => $this->get(route('deliberations.index', $query))->assertOk();
+
+        $this->enter($this->director);
+        $index()->assertSee('L1 A')->assertDontSee('Ancien groupe');
+        $index(['year' => $past])->assertSee('Ancien groupe')->assertDontSee('L1 A');
+        $index(['state' => 'open'])->assertSee('L1 A');
+        $index(['state' => 'closed'])->assertDontSee('L1 A');
+        $this->close();
+        $index(['state' => 'closed'])->assertSee('L1 A');
+        $index(['state' => 'open'])->assertDontSee('L1 A');
+        $index(['program' => 999])->assertDontSee('L1 A');
     }
 
     public function test_only_the_direction_deliberates(): void

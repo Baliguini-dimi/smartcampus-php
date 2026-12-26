@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Grading;
 
 use App\Http\Controllers\Controller;
+use App\Models\AcademicYear;
 use App\Models\Deliberation;
+use App\Models\Program;
 use App\Models\Semester;
 use App\Models\SemesterResult;
 use App\Models\StudentGroup;
@@ -16,15 +18,31 @@ class DeliberationController extends Controller
 {
     public function __construct(private ResultService $results, private GradingAccess $access) {}
 
-    public function index()
+    public function index(Request $request)
     {
-        $groups = StudentGroup::whereHas('academicYear', fn ($query) => $query->where('is_current', true))
-            ->with('level.program', 'academicYear.semesters')->orderBy('name')->paginate(25);
+        $filters = $request->validate(['year' => 'nullable|integer', 'program' => 'nullable|integer', 'state' => 'nullable|in:open,closed']);
+        $years = AcademicYear::orderByDesc('starts_on')->pluck('label', 'id');
+        $yearId = $filters['year'] ?? AcademicYear::current()?->id ?? $years->keys()->first();
+
+        // A group is still open while one semester of its year has no first session closed.
+        $openSemester = fn ($semester) => $semester->whereNotExists(fn ($jury) => $jury->selectRaw('1')->from('deliberations')
+            ->whereColumn('deliberations.semester_id', 'semesters.id')
+            ->whereColumn('deliberations.student_group_id', 'student_groups.id')
+            ->where('deliberations.session', 1));
+
+        $groups = StudentGroup::where('academic_year_id', $yearId)
+            ->when($filters['program'] ?? null, fn ($query, $id) => $query->whereHas('level', fn ($level) => $level->where('program_id', $id)))
+            ->when(($filters['state'] ?? null) === 'open', fn ($query) => $query->whereHas('academicYear.semesters', $openSemester))
+            ->when(($filters['state'] ?? null) === 'closed', fn ($query) => $query->whereDoesntHave('academicYear.semesters', $openSemester))
+            ->with('level.program', 'academicYear.semesters')->orderBy('name')->paginate(25)->withQueryString();
 
         $closed = Deliberation::whereIn('student_group_id', $groups->pluck('id'))->get()
             ->mapWithKeys(fn ($item) => ["{$item->student_group_id}-{$item->semester_id}-{$item->session}" => $item]);
 
-        return view('grading.deliberations.index', compact('groups', 'closed'));
+        return view('grading.deliberations.index', [
+            'groups' => $groups, 'closed' => $closed, 'filters' => $filters, 'years' => $years, 'yearId' => $yearId,
+            'programs' => Program::orderBy('name')->pluck('name', 'id'),
+        ]);
     }
 
     public function show(Request $request, StudentGroup $group, Semester $semester)

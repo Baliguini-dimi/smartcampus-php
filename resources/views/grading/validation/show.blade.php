@@ -10,6 +10,12 @@
         <p class="mb-4 border-l-4 border-warn bg-mist px-4 py-3">Lecture seule : le semestre est clos, ou vous avez saisi, envoyé ou enseigné ces notes. Une autre personne doit les traiter.</p>
     @endunless
 
+    <dl class="mb-6 grid grid-cols-2 gap-x-6 gap-y-3 rounded-sm bg-mist p-4 sm:grid-cols-3 lg:grid-cols-5">
+        @foreach ($summary as $label => $value)
+            <div><dt class="text-sm">{{ $label }}</dt><dd class="num text-lg font-bold">{{ $value }}</dd></div>
+        @endforeach
+    </dl>
+
     <table class="table table-stack mb-6">
         <thead><tr><th>Étudiant</th><th class="num">Note</th>@if ($canAct && $status !== 'submitted')<th>Correction</th>@endif</tr></thead>
         <tbody>

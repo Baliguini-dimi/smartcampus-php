@@ -1,5 +1,5 @@
 @php($isBts = $group->level->program->cycle === \App\Enums\Cycle::Bts)
-<x-layouts.app :title="'Délibération '.$group->name" :back="route('deliberations.index')">
+<x-layouts.app :title="'Délibération '.$group->name" :back="route('deliberations.index', ['year' => $group->academic_year_id])">
     <p class="mb-4">{{ $group->level->program->name }}, semestre {{ $semester->number }}, session {{ $session }}.@if ($isBts) Moyennes internes : le BTS est un examen national.@endif</p>
 
     @if ($deliberation)

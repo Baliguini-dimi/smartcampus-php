@@ -12,7 +12,9 @@ use App\Services\Grading\AssessmentService;
 use App\Services\Grading\GradingAccess;
 use App\Services\Grading\Mark;
 use App\Support\InSchool;
+use App\Support\Score;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 
 class ValidationController extends Controller
@@ -41,14 +43,31 @@ class ValidationController extends Controller
         abort_if($assessment->status === AssessmentStatus::Draft, 403, 'Ces notes ne sont pas encore envoyées.');
 
         $grades = $assessment->grades()->get()->keyBy('student_id');
+        $students = $this->assessments->roster($assessment);
 
         return view('grading.validation.show', [
             'assessment' => $assessment,
-            'students' => $this->assessments->roster($assessment),
+            'students' => $students,
             'grades' => $grades,
+            'summary' => $this->summary($students, $grades),
             'changes' => GradeChange::whereIn('grade_id', $grades->pluck('id'))->with('user', 'grade.student')->latest('id')->get(),
             'canAct' => $this->access->isOpen($assessment->course->semester) && $this->access->isIndependent($assessment, $request->user()),
         ]);
+    }
+
+    /** @return array<string, string> what a person checks before reading every line */
+    private function summary(Collection $students, Collection $grades): array
+    {
+        $grades = $grades->whereIn('student_id', $students->pluck('id'));
+        $scores = $grades->reject(fn ($grade) => $grade->is_absent)->pluck('score')->filter(fn ($score) => $score !== null);
+
+        return [
+            'Moyenne des présents' => Score::format(Score::average($scores->map(fn ($score) => [$score, 1]))),
+            'Note la plus basse' => Score::format($scores->min()),
+            'Note la plus haute' => Score::format($scores->max()),
+            'Absents' => (string) $grades->where('is_absent', true)->count(),
+            'Sans note' => (string) ($students->count() - $grades->filter(fn ($grade) => $grade->is_absent || $grade->score !== null)->count()),
+        ];
     }
 
     public function approve(Request $request, Assessment $assessment)
