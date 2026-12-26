@@ -38,6 +38,8 @@ return new class extends Migration
             S::link($table, 'cancelled_by', 'users', nullable: true);
             $table->unsignedInteger('receipt_sequence');
             $table->string('receipt_number', 30);
+            // Printed as a QR code, to check that a receipt is real.
+            $table->string('code', 40)->unique();
             $table->unsignedInteger('amount');
             $table->string('method', 20);
             $table->string('reference', 80)->nullable();
