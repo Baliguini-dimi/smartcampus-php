@@ -78,10 +78,20 @@ class ArrearsTest extends FinanceTestCase
         $this->enter($this->accountant);
         $this->post(route('reminders.store'), ['enrolment_id' => $this->enrolment->id])->assertSessionHasErrors('reminder');
 
-        $this->inSchool($this->school, fn () => $this->student->update(['emergency_phone' => '+225 01 00 00 00 00']));
+        $this->inSchool($this->school, fn () => $this->student->update(['emergency_phone' => '+225 01 00 00 00 00', 'birth_date' => today()->subYears(17)]));
         $this->pay(100000, PaymentMethod::Mtn);
         $this->enter($this->accountant)->post(route('reminders.store'), ['enrolment_id' => $this->enrolment->id])
             ->assertSessionHasErrors('reminder');
+    }
+
+    public function test_the_debt_of_an_adult_is_never_told_to_the_contact(): void
+    {
+        $service = app(ReminderService::class);
+        $this->student->forceFill(['phone' => null, 'emergency_phone' => '+225 01 00 00 00 00']);
+
+        $this->assertNull($service->phoneOf($this->student->forceFill(['birth_date' => today()->subYears(18)])));
+        $this->assertNull($service->phoneOf($this->student->forceFill(['birth_date' => null])));
+        $this->assertSame('2250100000000', $service->phoneOf($this->student->forceFill(['birth_date' => today()->subYears(17)])));
     }
 
     public function test_phone_numbers_are_normalised(): void

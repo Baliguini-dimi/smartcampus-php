@@ -14,5 +14,6 @@ if [ -n "$FRESH" ] || [ ! -s database/demo.sqlite ]; then
     : > database/demo.sqlite
     php -d memory_limit=1G artisan migrate --seed --force
 fi
+php artisan demo:refresh
 cd public
 exec php -d opcache.enable_cli=1 -S "localhost:$port" ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php

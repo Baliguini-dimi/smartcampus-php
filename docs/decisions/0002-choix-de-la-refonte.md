@@ -18,5 +18,6 @@ Statut : acceptés par défaut le 26 décembre 2026, à relire par Dem's. Chacun
 | Annulation après clôture de caisse | Les chiffres clôturés restent figés ; l'annulation est affichée à côté, avec sa date. | Une clôture signée ne change plus. |
 | Absences | L'alerte compte les heures non justifiées. Un retard est noté à part. | Règle simple à expliquer. |
 | Accès d'un parent | Fermé tant que l'étudiant majeur n'a pas accepté. Une date de naissance inconnue compte comme majeur. | Protection des données par défaut. |
+| Relance d'un impayé | Envoyée à l'étudiant. Son contact d'urgence n'est utilisé que pour un mineur. | La dette d'un adulte ne regarde que lui. |
 | Dessins du site | Illustrations au trait dessinées pour le projet. | Aucune photo fournie n'est publiable en l'état. |
 | Page d'accueil | L'adresse principale montre la première école active. | Une démo doit s'ouvrir sur quelque chose de concret. |

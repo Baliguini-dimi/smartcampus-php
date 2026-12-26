@@ -16,7 +16,7 @@ La page de connexion montre un bouton par métier, sans mot de passe. Il n'y a p
 `Dockerfile` et `render.yaml` préparent une démo sur l'offre gratuite de Render. Ce n'est pas une installation pour une vraie école.
 
 - La base est construite avec l'image. Après 15 minutes sans visite, le service s'arrête et oublie ce que les visiteurs ont fait.
-- Les dates sont celles du jour de construction. Un nouveau déploiement les ramène au présent.
+- À chaque démarrage, `demo:refresh` avance toutes les dates, journal compris, d'un nombre entier de semaines. La commande refuse de tourner hors de la démo.
 - Avec `APP_DEMO=true`, seules les actions listées dans `ProtectDemo` sont permises. Ne jamais l'activer sur une vraie base.
 
 Mise en ligne : dans Render, **New**, **Blueprint**, puis le dépôt et la branche. Si l'adresse obtenue n'est pas `https://smartcampus-demo.onrender.com`, corriger `APP_URL` dans `render.yaml` et dans `Dockerfile` : les QR codes la contiennent.

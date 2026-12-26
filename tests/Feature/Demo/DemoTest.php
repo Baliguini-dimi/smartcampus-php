@@ -3,7 +3,11 @@
 namespace Tests\Feature\Demo;
 
 use App\Enums\Role;
+use App\Models\ClassSession;
+use App\Models\Course;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Tests\Concerns\CreatesSchool;
 use Tests\TestCase;
 
@@ -41,6 +45,44 @@ class DemoTest extends TestCase
 
         $this->enter($director)->from(route('dashboard'))->put(route('school.update'), ['name' => 'Autre nom'])->assertSessionHasErrors('demo');
         $this->assertSame('École Test', $school->fresh()->name);
+    }
+
+    public function test_dates_move_by_whole_weeks_and_only_in_the_demo(): void
+    {
+        $this->createSchool();
+        $year = fn () => DB::table('academic_years')->value('starts_on');
+        $before = Carbon::parse($year());
+        $this->travel(5)->weeks();
+
+        $this->artisan('demo:refresh')->assertFailed();
+        $this->assertTrue($before->isSameDay($year()));
+
+        config(['app.demo' => true]);
+        $this->artisan('demo:refresh')->assertSuccessful();
+        $moved = $before->diffInDays($year());
+        $this->assertGreaterThan(0, $moved);
+        $this->assertSame(0, (int) $moved % 7);
+
+        $after = $year();
+        $this->artisan('demo:refresh')->assertSuccessful();
+        $this->assertSame($after, $year());
+    }
+
+    public function test_weekly_lessons_do_not_collide_while_moving(): void
+    {
+        $school = $this->createSchool();
+        $this->inSchool($school, function () {
+            $course = Course::firstOrFail();
+
+            foreach (range(0, 8) as $week) {
+                ClassSession::create(['course_id' => $course->id, 'held_on' => today()->subWeeks($week), 'starts_at' => '08:00', 'ends_at' => '10:00']);
+            }
+        });
+        config(['app.demo' => true]);
+        $this->travel(5)->weeks();
+
+        $this->artisan('demo:refresh')->assertSuccessful();
+        $this->assertSame(9, DB::table('class_sessions')->distinct()->count('held_on'));
     }
 
     public function test_errors_are_written_in_french(): void

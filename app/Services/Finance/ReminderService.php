@@ -77,9 +77,12 @@ class ReminderService
         return strlen($digits) >= 8 && strlen($digits) <= 15 ? $digits : null;
     }
 
+    /** The debt of an adult is told to the adult only. The contact is used for a minor. */
     public function phoneOf(Student $student): ?string
     {
-        return $this->normalisePhone($student->phone) ?? $this->normalisePhone($student->emergency_phone);
+        $isMinor = $student->birth_date !== null && ! $student->isAdult();
+
+        return $this->normalisePhone($student->phone) ?? ($isMinor ? $this->normalisePhone($student->emergency_phone) : null);
     }
 
     private function fail(string $message): never

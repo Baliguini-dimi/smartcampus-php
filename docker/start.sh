@@ -7,6 +7,6 @@ key="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
 sed -i "s|SMARTCAMPUS_KEY|$key|" bootstrap/cache/config.php
 sed -i "s/^Listen .*/Listen ${PORT:-80}/" /etc/apache2/ports.conf
 
-# The dates of the demo are those of the day the image was built: build it again to move them.
+php artisan demo:refresh
 chown www-data:www-data database/* storage/logs
 exec apache2-foreground

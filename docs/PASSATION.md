@@ -44,5 +44,4 @@ Avant toute donnée réelle : formalités auprès de l'ARTCI, règles de calcul 
 - Une caisse ouverte par un compte désactivé ne peut être fermée par personne.
 - Un nouveau créneau ne tient pas compte des déplacements ponctuels déjà saisis.
 - Avec SQLite, les noms accentués sont classés après les autres.
-- La relance WhatsApp s'adresse au contact d'urgence si l'étudiant n'a pas de numéro : à restreindre aux mineurs avant un usage réel.
 - Hors de cette version : quiz, supports de cours, assistant IA, bibliothèque, logement, transport, paiement en ligne.
