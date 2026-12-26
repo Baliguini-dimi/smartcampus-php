@@ -1,0 +1,21 @@
+# Nothing enters the image except what is listed here.
+*
+!app
+!artisan
+!bootstrap/app.php
+!bootstrap/providers.php
+!composer.json
+!composer.lock
+!config
+!database
+database/*.sqlite*
+!docker
+!package.json
+!package-lock.json
+!public
+public/build
+public/hot
+public/storage
+!resources
+!routes
+!vite.config.js

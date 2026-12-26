@@ -1,0 +1,80 @@
+@import '@fontsource-variable/figtree/wght.css';
+@import 'tailwindcss';
+@import './tokens.css';
+
+@source '../views';
+@source '../../app';
+
+@layer base {
+    [x-cloak] { display: none !important; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { @apply bg-white font-text text-ink antialiased; line-height: 1.55; }
+    h1, h2, h3 { @apply font-title text-navy; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+    a { @apply text-navy-light; }
+    :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-navy); }
+    ::selection { background: var(--color-amber); color: var(--color-navy); }
+    button, summary, label { cursor: pointer; }
+}
+
+@layer components {
+    .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2 font-bold no-underline transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn-main { @apply bg-brand text-white hover:bg-navy-light; }
+    .btn-accent { @apply bg-accent text-navy hover:bg-white; }
+    .btn-line { @apply border-2 border-navy bg-white text-navy hover:bg-navy hover:text-white; }
+    .btn-plain { @apply px-3 text-navy-light underline underline-offset-4 hover:text-navy; }
+    .font-title { font-weight: 800; }
+    .btn-small { @apply px-3 py-1 text-sm; }
+
+    .input { @apply block min-h-11 w-full rounded-sm border-2 border-muted bg-white px-3 py-2 text-base text-ink; }
+    .input[aria-invalid='true'] { @apply border-bad; }
+    .label { @apply mb-1 block text-sm font-bold; }
+    /* Filters are always optional: no need to say it. */
+    form[method='get'] .optional { display: none; }
+    .hint { @apply mt-1 text-sm text-ink; }
+    .frame { @apply mx-auto w-full max-w-6xl px-4 md:px-8; }
+
+    .sheet { @apply rounded-card border border-line bg-white p-4 md:p-6; }
+    /* An icon on its amber tile. */
+    .tile { @apply flex size-12 shrink-0 items-center justify-center rounded-sm bg-accent text-navy; }
+    /* A dark veil keeps white text readable on any photo. */
+    .veil { @apply absolute inset-0 bg-navy-deep/65; }
+    .sheet > h2:first-child { @apply mb-4 text-xl; }
+
+    .status { @apply inline-flex items-center gap-2 text-sm font-bold whitespace-nowrap; }
+    .status::before { content: ''; @apply size-2.5 shrink-0 rounded-full bg-muted; }
+    .status-good::before { @apply bg-good; }
+    .status-warn::before { @apply bg-warn; }
+    .status-bad::before { @apply bg-bad; }
+    .status-info::before { @apply bg-info; }
+
+    .table { @apply w-full text-left; font-variant-numeric: tabular-nums; }
+    .table caption { @apply sr-only; }
+    .table th { @apply border-b-2 border-navy px-3 py-2 text-sm font-bold whitespace-nowrap; }
+    .table td { @apply border-b border-line px-3 py-2.5 align-top; }
+    .table .num { @apply text-right whitespace-nowrap; }
+    .num { font-variant-numeric: tabular-nums; }
+    .table-scroll { @apply overflow-x-auto; }
+    /* Fingers need 44 pixels, also in lists and page numbers. */
+    .table a, nav[role='navigation'] a { @apply inline-flex min-h-11 items-center; }
+
+    /* On a phone each row becomes a small block; cells take their title from data-label. */
+    @media (max-width: 767px) {
+        .table-stack thead { @apply sr-only; }
+        .table-stack, .table-stack tbody, .table-stack tr, .table-stack td { @apply block w-full; }
+        .table-stack tr { @apply border-b-2 border-line py-3; }
+        .table-stack td { @apply flex justify-between gap-4 border-0 px-0 py-1 text-right; }
+        .table-stack td::before { content: attr(data-label); @apply shrink-0 text-left text-sm font-bold; }
+        .table-stack td:first-child { @apply text-left font-bold; }
+        .table-stack td:first-child::before, .table-stack td:not([data-label])::before { content: none; }
+    }
+}
+
+/* Large rounded picture with one square corner, like a page. */
+.page-corner { border-radius: var(--radius-page); border-bottom-left-radius: 0; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print { .no-print { display: none !important; } }

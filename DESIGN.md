@@ -1,0 +1,50 @@
+# Direction visuelle
+
+Le site public reprend la composition d'Eduka, page Home 3 : grandes photos, formes rondes, icônes sur fond ambre, sections claires et sombres en alternance. Son code, ses textes et ses images ne sont pas copiés. Les espaces de travail gardent le même style, en plus sobre. Valeurs : `resources/css/tokens.css`, seul fichier à changer.
+
+## Couleurs, validées le 26 décembre 2026
+
+| Nom | Valeur | Usage |
+|---|---|---|
+| navy | `#0B2B4F` | Boutons, titres, sections sombres |
+| navy-light | `#1A4A7A` | Survol, liens |
+| navy-deep | `#061A30` | Menu, pied de page |
+| amber | `#FFB347` | Accent et action principale sur fond sombre, texte navy |
+| ink | `#1E293B` | Texte courant |
+| muted | `#64748B` | Texte secondaire et bordures de champ, sur blanc seulement |
+| mist | `#F1F5F9` | Fond de section, avec du texte ink |
+
+- Jamais de texte ambre sur blanc, ni de texte blanc sur ambre.
+- Rouge, vert, orange et bleu servent aux pastilles et aux graphiques. L'état est toujours écrit, en ink.
+- Aplats seulement. Une école peut remplacer navy et amber, après contrôle du contraste.
+
+## Typographie, validée le 26 décembre 2026
+
+Figtree pour les titres (graisse 800) et le texte. Une seule police variable, hébergée avec le site. Chiffres alignés dans les tableaux.
+
+## Photos
+
+- Composant `x-photo` : il affiche `public/photos/<nom>.webp`, ou le dessin placé dedans si le fichier manque.
+- `public/photos` est exclu de Git : ces photos montrent de vraies personnes. Rien en ligne sans l'accord des personnes et des photographes.
+- Texte sur photo : toujours un voile (`veil`) ou un aplat marine.
+- Ne jamais associer une photo à un étudiant fictif, à une note ou à une dette.
+
+## Formes
+
+- Traits plutôt qu'ombres. Boutons en pilule, champs et cartes arrondis.
+- `sheet` : carte blanche arrondie, bordure fine. `tile` : icône marine sur un carré ambre.
+- `page-corner` : grande forme arrondie avec un coin droit. Photos, formations, formulaire et bandeau d'accueil.
+- Logo : l’arbre et le banc, `components/logo.blade.php`. Version au trait à partir de 48 px, couronne pleine en dessous. Marine sur fond clair, blanc sur fond marine, banc toujours ambre. Fichiers dans `public/brand/`.
+- Icônes dessinées pour le projet, trait de 1,75, dans `components/icon.blade.php`.
+
+## Téléphone d'abord
+
+Conçu à 360 px. Zones tactiles d'au moins 44 px, barre de quatre accès en bas. Sous 768 px, un tableau `table-stack` devient une liste.
+
+## Mouvement
+
+GSAP sur les pages publiques seulement, chargé après le contenu, entrées de 0,45 s. Rien ne bouge si l'appareil demande moins d'animations ou économise les données.
+
+## À éviter
+
+Dégradés, halos, ombres douces, carrousels, chapeau de diplômé, faux témoignages, faux chiffres, slogans vagues.

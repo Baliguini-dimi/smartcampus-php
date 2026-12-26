@@ -1,0 +1,14 @@
+# Public demo on the free plan. After 15 minutes without a visitor it stops, and forgets everything.
+services:
+  - type: web
+    name: smartcampus-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /up
+    envVars:
+      # To change if Render gives another address: the QR codes contain it.
+      - key: APP_URL
+        value: https://smartcampus-demo.onrender.com
+      - key: PORT
+        value: 80
