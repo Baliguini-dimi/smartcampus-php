@@ -40,7 +40,6 @@ Route::middleware('can:record.own')->controller(RecordController::class)->group(
     Route::get('mes-frais', 'fees')->name('record.fees');
     Route::get('mes-documents', 'documents')->name('record.documents');
     Route::post('mes-documents/certificat', 'certificate')->middleware('throttle:6,1')->name('record.certificate');
-    Route::post('mes-documents/acces-parent', 'access')->name('record.access');
 });
 
 Route::middleware('can:record.child')->controller(ChildController::class)->group(function () {

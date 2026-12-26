@@ -112,19 +112,20 @@ class RecordTest extends GradingTestCase
     {
         $parent = $this->parentOfMine(false);
         $link = $this->inSchool($this->school, fn () => StudentGuardian::firstOrFail());
-        $this->enter($this->account)->get(route('record.documents'))->assertSee('Accès fermé');
+        $this->enter($this->account)->get(route('guardians.index'))->assertOk()->assertSee('Accès fermé');
 
-        $this->post(route('record.access'), ['guardian_id' => $link->id, 'open' => 1])->assertSessionHasNoErrors();
+        $this->put(route('guardians.toggle', $link), ['granted' => 1])->assertSessionHasNoErrors();
         $this->enter($parent)->get(route('children.show', $this->me))->assertOk();
-        $this->enter($this->account)->post(route('record.access'), ['guardian_id' => $link->id, 'open' => 0]);
+        $this->enter($this->account)->put(route('guardians.toggle', $link), ['granted' => 0]);
         $this->enter($parent)->get(route('children.show', $this->me))->assertForbidden();
 
         $stranger = $this->createMember($this->school, Role::Student);
         $this->student('Yao', $stranger);
-        $this->enter($stranger)->post(route('record.access'), ['guardian_id' => $link->id, 'open' => 1])->assertNotFound();
+        $this->enter($stranger)->put(route('guardians.toggle', $link), ['granted' => 1])->assertForbidden();
+        $this->enter($this->createMember($this->createSchool('Autre École'), Role::Student))->put(route('guardians.toggle', $link), ['granted' => 1])->assertNotFound();
 
         $this->inSchool($this->school, fn () => $this->me->update(['birth_date' => today()->subYears(17)]));
-        $this->enter($this->account)->post(route('record.access'), ['guardian_id' => $link->id, 'open' => 1])->assertForbidden();
+        $this->enter($this->account)->put(route('guardians.toggle', $link), ['granted' => 1])->assertForbidden();
     }
 
     public function test_the_student_asks_for_the_certificate_and_downloads_it(): void

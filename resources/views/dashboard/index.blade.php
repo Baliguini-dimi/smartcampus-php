@@ -23,15 +23,6 @@
             </dl>
         @endisset
 
-        @if ($announcements->isNotEmpty())<div class="space-y-3">
-        @foreach ($announcements as $announcement)
-            <article class="rounded-sm border-l-4 bg-mist {{ $announcement->is_urgent ? 'border-bad' : 'border-amber' }} px-4 py-3">
-                <h2 class="font-text text-base font-bold">@if ($announcement->is_urgent)Urgent : @endif{{ $announcement->title }}</h2>
-                <p class="text-sm">{{ str($announcement->body)->limit(180) }}</p>
-            </article>
-        @endforeach
-        </div>@endif
-
         @if ($unread)
             <p><a href="{{ route('threads.index') }}" class="inline-flex min-h-11 items-center font-bold">{{ $unread }} {{ $unread > 1 ? 'messages non lus' : 'message non lu' }}</a></p>
         @endif
@@ -70,6 +61,18 @@
                 </section>
             @endif
 
+            {{-- After what must be done today: beside a lone block, across the page otherwise. --}}
+            @if ($announcements->isNotEmpty())<div class="space-y-3 {{ isset($tasks) === $classes->isNotEmpty() ? 'lg:col-span-2' : '' }}">
+            @foreach ($announcements as $announcement)
+                <article class="rounded-sm border-l-4 bg-mist {{ $announcement->is_urgent ? 'border-bad' : 'border-amber' }} px-4 py-3">
+                    <h2 class="font-text text-base font-bold">@if ($announcement->is_urgent)Urgent : @endif{{ $announcement->title }}</h2>
+                    <p class="text-sm">{{ str($announcement->body)->limit(180) }}</p>
+                </article>
+            @endforeach
+            </div>@endif
+        </div>
+
+        <div class="grid items-start gap-6 lg:grid-cols-2">
             @isset($grades)
                 @include('dashboard.record', ['file' => compact('grades', 'result', 'balance', 'overdue', 'next', 'missed'), 'child' => null])
             @endisset
