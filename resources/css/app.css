@@ -52,6 +52,8 @@
     .table .num { @apply text-right whitespace-nowrap; }
     .num { font-variant-numeric: tabular-nums; }
     .table-scroll { @apply overflow-x-auto; }
+    /* Fingers need 44 pixels, also in lists and page numbers. */
+    .table a, nav[role='navigation'] a { @apply inline-flex min-h-11 items-center; }
 
     /* On a phone each row becomes a small block; cells take their title from data-label. */
     @media (max-width: 767px) {

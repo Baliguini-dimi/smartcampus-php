@@ -4,7 +4,7 @@
     <table>
         <tr>
             <td style="width: 52pt; padding: 8pt; vertical-align: top">
-                <div style="width: 44pt; height: 44pt; border: 1.5pt solid #0B2B4F; text-align: center; line-height: 40pt; font-size: 16pt; color: #0B2B4F">{{ $data['student']['initials'] }}</div>
+                <div style="width: 44pt; height: 31pt; padding-top: 13pt; border: 1.5pt solid #0B2B4F; text-align: center; line-height: 1; font-size: 16pt; color: #0B2B4F">{{ $data['student']['initials'] }}</div>
             </td>
             <td style="padding: 6pt 0; vertical-align: top; font-size: 8pt">
                 <strong style="font-size: 9pt">{{ mb_strtoupper($data['student']['last_name']) }}</strong><br>{{ $data['student']['first_names'] }}<br>

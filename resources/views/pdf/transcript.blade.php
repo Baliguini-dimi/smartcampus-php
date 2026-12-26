@@ -5,7 +5,7 @@
     Né(e) le {{ $data['student']['birth_date'] }}@if ($data['student']['birth_place']) à {{ $data['student']['birth_place'] }}@endif<br>
     {{ $data['program']['name'] }}, {{ $data['level'] }}, année {{ $data['year'] }}, semestre {{ $data['semester'] }}, session {{ $data['session'] }}@if ($data['version'] > 1) (version {{ $data['version'] }})@endif</p>
 <table class="grid">
-    <thead><tr><th>Unités et matières</th><th class="right">Coef.</th><th class="right">Moyenne</th><th class="right">Crédits</th></tr></thead>
+    <thead><tr><th>Unités et matières</th><th class="right" style="text-align: right">Coef.</th><th class="right" style="text-align: right">Moyenne</th><th class="right" style="text-align: right">Crédits</th></tr></thead>
     <tbody>
         @foreach ($data['units'] as $unit)
             <tr class="unit"><td>{{ $unit['code'] }} {{ $unit['name'] }}</td><td></td><td class="right">{{ \App\Support\Score::format($unit['average']) }}</td>

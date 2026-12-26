@@ -301,7 +301,7 @@ class DemoSchoolSeeder extends Seeder
         $born = $this->now->subYears(18 + $level['position'] + ($level['cycle'] === 'master' ? 4 : 0) + mt_rand(0, 3))->subDays(mt_rand(0, 360));
         $nationality = $this->pick(['Ivoirienne', 'Ivoirienne', 'Ivoirienne', 'Ivoirienne', 'Ivoirienne', 'Ivoirienne', 'Ivoirienne', 'Burkinabè', 'Malienne', 'Togolaise', 'Béninoise', 'Guinéenne', 'Gabonaise']);
         $this->add('students', [
-            'user_id' => null, 'matricule' => sprintf('%02d-%s-%04d', $year['start']->year % 100, $level['code'], $id), 'last_name' => $last, 'first_names' => $first, 'gender' => $gender,
+            'user_id' => null, 'matricule' => sprintf('%02d-%s-%04d', ($year['start']->year - ($isOlder ? 1 : 0)) % 100, $level['code'], $id), 'last_name' => $last, 'first_names' => $first, 'gender' => $gender,
             'birth_date' => $isVague ? null : $born->toDateString(), 'birth_note' => $isVague ? 'Né vers '.$born->year : null, 'birth_place' => $this->pick(DemoCatalogue::PLACES),
             'nationality' => $nationality, 'id_type' => $nationality === 'Ivoirienne' ? 'Carte nationale d’identité' : 'Carte consulaire',
             'phone' => '+225 05 00 00 '.sprintf('%02d %02d', mt_rand(0, 99), mt_rand(0, 99)), 'emergency_name' => $this->person()[0], 'emergency_phone' => '+225 01 00 00 '.sprintf('%02d %02d', mt_rand(0, 99), mt_rand(0, 99)),

@@ -11,4 +11,12 @@ Statut : acceptés par défaut le 26 décembre 2026, à relire par Dem's. Chacun
 | Annulation d'un paiement | Une personne demande, une autre confirme. Le reçu garde son numéro. | Personne n'annule seul un encaissement. |
 | Polices | Young Serif et Andika, proposées dans le dossier de départ. | Un seul fichier à changer si Dem's en préfère d'autres : `resources/css/tokens.css`. |
 | Photos | Aucune photo fournie n'est placée dans le dépôt. | Elles montrent de vraies personnes, dont des mineurs, et de vraies écoles. |
-| BTS | Même calcul que les autres cycles, sans délivrer le diplôme. | L'examen final est national. |
+| BTS | Moyennes internes, sans crédits ni compensation. | L'examen final est national. |
+| Compensation | Entre les UE d'une même catégorie seulement, au-dessus d'une note plancher réglable (5 sur 20). | Règle prudente, à confirmer par l'école. |
+| Matière incomplète | Sans contrôle continu ou sans examen, la décision est « notes incomplètes » tant que cette partie a un poids. | Un résultat partiel ne doit pas passer pour un résultat. |
+| Relevé visible | L'étudiant voit un résultat quand toutes les notes utilisées sont publiées. | Le relevé ne doit pas révéler une note non publiée. |
+| Annulation après clôture de caisse | Les chiffres clôturés restent figés ; l'annulation est affichée à côté, avec sa date. | Une clôture signée ne change plus. |
+| Absences | L'alerte compte les heures non justifiées. Un retard est noté à part. | Règle simple à expliquer. |
+| Accès d'un parent | Fermé tant que l'étudiant majeur n'a pas accepté. Une date de naissance inconnue compte comme majeur. | Protection des données par défaut. |
+| Dessins du site | Illustrations au trait dessinées pour le projet. | Aucune photo fournie n'est publiable en l'état. |
+| Page d'accueil | L'adresse principale montre la première école active. | Une démo doit s'ouvrir sur quelque chose de concret. |
