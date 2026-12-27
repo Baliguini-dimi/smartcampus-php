@@ -29,6 +29,15 @@ Figtree pour les titres (graisse 800) et le texte. Une seule police variable, h�
 - Texte sur photo : toujours un voile (`veil`) ou un aplat marine.
 - Ne jamais associer une photo à un étudiant fictif, à une note ou à une dette.
 
+## Page SmartCampus
+
+L'adresse `/` présente le logiciel. Choix de Dem's, le 27 décembre 2026 : de vraies captures en haut, les photos plus bas.
+
+- Captures dans `public/screens/`, prises dans la démo : données fictives seulement, sans bandeau. Les refaire quand un écran change.
+- `screen` : cadre fin. `screen-phone` : cadre marine épais, pour un écran de téléphone.
+- Sous 768 px, montrer la version téléphone d'un écran, jamais un écran d'ordinateur réduit.
+- Prix lus dans `config/billing.php`. Le tarif pilote n'est pas affiché. Ne rien annoncer que le logiciel ne fait pas.
+
 ## Formes
 
 - Traits plutôt qu'ombres. Boutons en pilule, champs et cartes arrondis.

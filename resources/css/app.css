@@ -72,6 +72,10 @@
 /* Large rounded picture with one square corner, like a page. */
 .page-corner { border-radius: var(--radius-page); border-bottom-left-radius: 0; overflow: hidden; }
 
+/* A picture of the software: a plain frame, thicker around a phone. */
+.screen { overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-white); }
+.screen-phone { border: 6px solid var(--color-navy-deep); border-radius: var(--radius-card); }
+
 /* Public site. The caption of a photo appears with the pointer; its alternative text is always there. */
 .zoom { position: relative; }
 .zoom-label { position: absolute; inset: auto 0 0; padding: 0.75rem 1.25rem; background: var(--color-navy); color: var(--color-white); font-weight: 700; opacity: 0; transform: translateY(100%); }
