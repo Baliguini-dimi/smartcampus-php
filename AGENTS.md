@@ -1,6 +1,6 @@
 # Conventions de SmartCampus
 
-Laravel 13, PHP 8.4, Blade, Alpine, Tailwind 4. Décisions dans `docs/decisions/`, règles métier dans `docs/REGLES-METIER.md`, direction visuelle dans `DESIGN.md`.
+Laravel 13, PHP 8.4, Blade, Alpine, Tailwind 4. Point d'entrée : `docs/PASSATION.md`. Structure : `docs/ARCHITECTURE.md`. Décisions dans `docs/decisions/`, règles métier dans `docs/REGLES-METIER.md`, direction visuelle dans `DESIGN.md`.
 
 ## Langue
 
@@ -18,12 +18,14 @@ Code, identifiants, commentaires et commits en anglais. Interface en français s
 
 - `App\Enums\Permission` et `App\Enums\Role`. Sur la route : `->middleware('can:students.view')`.
 - La permission ne suffit pas : vérifier l'objet. Un enseignant ne touche qu'à ses cours, un responsable qu'à ses filières (`programs.head_id`), un étudiant qu'à son dossier, un parent qu'aux enfants dont `granted_at` est rempli.
+- Un nouveau formulaire est refusé dans la démo tant que sa route n'est pas dans `ProtectDemo`.
 - Une action sensible appelle `ActivityLog::record('domaine.action', 'Phrase en français')`.
 
 ## Règles de code
 
 - Contrôleurs courts : validation, appel d'un service, réponse. Règles métier dans `app/Services/<Domaine>`.
 - Notes et moyennes : entiers en centièmes, avec `App\Support\Score`. Argent : entiers en F CFA, avec `App\Support\Money`.
+- `Finance` concerne l'argent des étudiants, `Billing` l'abonnement de l'école. Le moyen « Reprise » (`PaymentMethod::Opening`) ne vient que de l'import.
 - Opérations liées dans `DB::transaction`, avec `lockForUpdate()` pour les numéros et les soldes.
 - Le chargement paresseux est interdit hors production : précharger les relations avec `with()`.
 - PDF : `App\Services\PdfService`, mise en page en tableaux.
