@@ -21,7 +21,7 @@ class EnrolmentService
 {
     public function __construct(private CurrentSchool $current) {}
 
-    /** A new student with his first enrolment, matricule and instalments. */
+    /** A new student with his first enrolment, matricule and instalments. A matricule given in the identity is kept. */
     public function register(array $identity, array $enrolment, int|string|null $applicationId = null): Student
     {
         return DB::transaction(function () use ($identity, $enrolment, $applicationId) {
@@ -35,7 +35,7 @@ class EnrolmentService
             }
 
             $year = AcademicYear::findOrFail($enrolment['academic_year_id']);
-            $student = Student::create([...$identity, 'matricule' => $this->nextMatricule($year)]);
+            $student = Student::create([...$identity, 'matricule' => $identity['matricule'] ?? $this->nextMatricule($year)]);
             $this->enrol($student, $enrolment);
             $application?->update(['student_id' => $student->id]);
             ActivityLog::record('student.create', "Étudiant {$student->matricule} inscrit".($application ? " depuis la préinscription {$application->reference}." : '.'));
@@ -103,9 +103,17 @@ class EnrolmentService
         $prefix = $year->starts_on->format('y').'-';
         $last = Student::where('matricule', 'like', "$prefix%")
             ->orderByRaw('length(matricule) desc')->orderByDesc('matricule')->value('matricule');
-        $next = $last === null ? 1 : (int) substr($last, strlen($prefix)) + 1;
+        $suffix = $last === null ? '0' : substr($last, strlen($prefix));
 
-        return $prefix.str_pad((string) $next, 4, '0', STR_PAD_LEFT);
+        // Matricules brought by a school may look like 26-INF-7: only plain numbers belong to the sequence.
+        if (! preg_match('/^(0|\d{4}|[1-9]\d{4,8})$/', $suffix)) {
+            $suffix = (string) Student::where('matricule', 'like', "$prefix%")->pluck('matricule')
+                ->map(fn (string $matricule) => substr($matricule, strlen($prefix)))
+                ->filter(fn (string $end) => preg_match('/^\d{1,9}$/', $end))
+                ->map(fn (string $end) => (int) $end)->max();
+        }
+
+        return $prefix.str_pad((string) ((int) $suffix + 1), 4, '0', STR_PAD_LEFT);
     }
 
     private function checkGroup(int|string|null $groupId, Level $level, AcademicYear $year): void
@@ -138,7 +146,7 @@ class EnrolmentService
         }
     }
 
-    private function fee(Level $level, EnrolmentKind|string $kind): int
+    public function fee(Level $level, EnrolmentKind|string $kind): int
     {
         $kind = $kind instanceof EnrolmentKind ? $kind : EnrolmentKind::from($kind);
 

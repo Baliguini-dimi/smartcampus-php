@@ -5,6 +5,7 @@ namespace App\Services\Dashboard;
 use App\Enums\ApplicationStatus;
 use App\Enums\AssessmentStatus;
 use App\Enums\EnrolmentStatus;
+use App\Enums\PaymentMethod;
 use App\Enums\Role;
 use App\Models\Absence;
 use App\Models\AcademicYear;
@@ -110,7 +111,7 @@ class DashboardService
     private function accountant(User $user, ?AcademicYear $year): array
     {
         $totals = $this->finance->totals($year?->id);
-        $today = Payment::whereNull('cancelled_at')->where('paid_at', '>=', today());
+        $today = Payment::whereNull('cancelled_at')->where('method', '!=', PaymentMethod::Opening->value)->where('paid_at', '>=', today());
 
         return [
             'figures' => [

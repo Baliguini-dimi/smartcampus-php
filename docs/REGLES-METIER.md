@@ -145,6 +145,15 @@ Choix et limites : `docs/decisions/0005-inscription-des-ecoles.md`.
 - Une école ouverte par la plateforme est validée d'office.
 - Un changement de nom demande une nouvelle validation.
 
+## Import des étudiants (validé par Dem's le 27/12/2026)
+
+Choix et limites : `docs/decisions/0006-import-des-etudiants.md`.
+
+- Un import enregistre tous les étudiants du fichier, ou aucun. Chacun reçoit le statut « Inscrit ».
+- Le matricule de l'école est gardé. Une case vide reçoit le numéro suivant.
+- Même nom et même date de naissance : refusé deux fois dans le fichier, à confirmer si l'étudiant existe déjà dans l'école.
+- « Déjà versé » ne peut pas dépasser les frais de l'année, remise déduite. Il baisse la dette sans compter comme argent reçu ce jour.
+
 ## Non vérifié
 
 - Directive UEMOA 03/2007 (citée par L et M, non lue), textes CAMES et REESAO (non lus) : aucune valeur n'en est tirée.

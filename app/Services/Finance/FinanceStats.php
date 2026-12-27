@@ -18,6 +18,7 @@ class FinanceStats
 
     /**
      * Money received per month, oldest first, empty months included. Fits x-chart.
+     * Money taken over from before SmartCampus has no known month, so it stays out.
      *
      * @return list<array{month:string, label:string, value:int}>
      */
@@ -27,6 +28,7 @@ class FinanceStats
 
         $totals = Payment::query()
             ->whereNull('cancelled_at')
+            ->where('method', '!=', PaymentMethod::Opening->value)
             ->where('paid_at', '>=', $first)
             ->selectRaw('SUBSTR(paid_at, 1, 7) as month, SUM(amount) as total')
             ->groupByRaw('SUBSTR(paid_at, 1, 7)')
@@ -63,11 +65,12 @@ class FinanceStats
         ];
     }
 
-    /** @return list<array{method:string, label:string, value:int}> largest first */
+    /** Money taken over is left out. @return list<array{method:string, label:string, value:int}> largest first */
     public function byMethod(?Carbon $from = null, ?Carbon $to = null): array
     {
         return Payment::query()
             ->whereNull('cancelled_at')
+            ->where('method', '!=', PaymentMethod::Opening->value)
             ->when($from, fn ($query) => $query->where('paid_at', '>=', $from->copy()->startOfDay()))
             ->when($to, fn ($query) => $query->where('paid_at', '<=', $to->copy()->endOfDay()))
             ->selectRaw('method, SUM(amount) as total')

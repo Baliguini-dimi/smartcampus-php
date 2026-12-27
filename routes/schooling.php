@@ -13,6 +13,7 @@ use App\Http\Controllers\Schooling\SchoolController;
 use App\Http\Controllers\Schooling\StudentAccountController;
 use App\Http\Controllers\Schooling\StudentController;
 use App\Http\Controllers\Schooling\StudentFileController;
+use App\Http\Controllers\Schooling\StudentImportController;
 use App\Http\Controllers\Schooling\TeamController;
 use App\Http\Controllers\Schooling\TimetableController;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +45,14 @@ Route::middleware('can:curriculum.view')->group(function () {
     Route::get('filieres', [ProgramController::class, 'index'])->name('programs.index');
     Route::get('filieres/{program}', [ProgramController::class, 'show'])->name('programs.show');
     Route::get('niveaux/{level}', [CurriculumController::class, 'show'])->name('levels.show');
+});
+
+// Files and money of the whole school at once: the direction only.
+Route::middleware(['can:school.manage', 'can:students.manage'])->group(function () {
+    Route::get('etudiants/importer', [StudentImportController::class, 'show'])->name('students.import');
+    Route::get('etudiants/importer/modele', [StudentImportController::class, 'template'])->name('students.import.template');
+    Route::post('etudiants/importer', [StudentImportController::class, 'check'])->middleware('throttle:20,1')->name('students.import.check');
+    Route::post('etudiants/importer/confirmer', [StudentImportController::class, 'store'])->middleware('throttle:20,1')->name('students.import.store');
 });
 
 Route::middleware('can:students.manage')->group(function () {

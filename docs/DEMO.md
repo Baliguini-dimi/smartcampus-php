@@ -19,6 +19,6 @@ La page de connexion montre un bouton par métier, sans mot de passe. Il n'y a p
 
 - La base est construite avec l'image. Après 15 minutes sans visite, le service s'arrête et oublie ce que les visiteurs ont fait.
 - À chaque démarrage, `demo:refresh` avance toutes les dates, journal compris, d'un nombre entier de semaines. La commande refuse de tourner hors de la démo.
-- Avec `APP_DEMO=true`, seules les actions listées dans `ProtectDemo` sont permises. Ne jamais l'activer sur une vraie base.
+- Avec `APP_DEMO=true`, seules les actions listées dans `ProtectDemo` sont permises. L'inscription d'une école et l'import des étudiants se visitent sans rien enregistrer. L'abonnement se paie toujours en simulation. Ne jamais l'activer sur une vraie base.
 
 Mise en ligne : dans Render, **New**, **Blueprint**, puis le dépôt et la branche. Si l'adresse obtenue n'est pas `https://smartcampus-demo.onrender.com`, corriger `APP_URL` dans `render.yaml` et dans `Dockerfile` : les QR codes la contiennent.
