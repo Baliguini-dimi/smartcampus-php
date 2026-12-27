@@ -17,6 +17,8 @@ class ProtectDemo
         'assessments.store', 'grades.store', 'assessments.submit', 'assessments.validate', 'assessments.return', 'assessments.publish',
         'cash.open', 'cash.close', 'payments.store', 'payments.cancel', 'payments.confirm', 'reminders.store',
         'timetable.change',
+        // Always simulated in the demo: no money moves.
+        'billing.issue', 'billing.cancel', 'billing.pay', 'billing.check', 'billing.simulate',
     ];
 
     private const MESSAGE = 'La démonstration ne permet pas cette action.';

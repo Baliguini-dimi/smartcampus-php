@@ -39,6 +39,7 @@
             </header>
             @endisset
             <x-flash />
+            @if (auth()->user()->hasPermission(\App\Enums\Permission::ManageBilling) && ! request()->routeIs('billing.*') && auth()->user()->school)<x-subscription-notice :school="auth()->user()->school" />@endif
             {{ $slot }}
         </main>
 

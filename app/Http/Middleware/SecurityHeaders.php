@@ -20,7 +20,8 @@ class SecurityHeaders
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
-        "form-action 'self'",
+        // Browsers also apply this to the redirect that follows a form: the payment page of a subscription.
+        "form-action 'self' https://pay.jeko.africa https://checkout.paystack.com",
         "frame-ancestors 'self'",
     ];
 

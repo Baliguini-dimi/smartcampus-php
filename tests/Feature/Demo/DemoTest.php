@@ -59,7 +59,8 @@ class DemoTest extends TestCase
     public function test_dates_move_by_whole_weeks_and_only_in_the_demo(): void
     {
         $this->needsSqlite();
-        $this->createSchool();
+        $school = $this->createSchool();
+        $school->update(['subscription_expires_on' => today()->addDays(30), 'trial_ends_on' => today()->addDays(30)]);
         $year = fn () => DB::table('academic_years')->value('starts_on');
         $before = Carbon::parse($year());
         $this->travel(5)->weeks();
@@ -72,6 +73,8 @@ class DemoTest extends TestCase
         $moved = $before->diffInDays($year());
         $this->assertGreaterThan(0, $moved);
         $this->assertSame(0, (int) $moved % 7);
+
+        $this->assertTrue($school->fresh()->isOnTrial() && $school->fresh()->subscription_expires_on->isFuture());
 
         $after = $year();
         $this->artisan('demo:refresh')->assertSuccessful();

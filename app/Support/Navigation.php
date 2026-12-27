@@ -34,6 +34,7 @@ class Navigation
         ['Messages', 'threads.index', null, 'message'],
         ['Équipe', 'team.index', Permission::ManageTeam, 'people'],
         ['Réglages', 'school.edit', Permission::ManageSchool, 'gear'],
+        ['Abonnement', 'billing.index', Permission::ManageBilling, 'file'],
         ['Journal', 'activity.index', Permission::ViewActivity, 'list'],
         ['Écoles', 'platform.schools.index', Permission::ViewPlatform, 'school'],
     ];

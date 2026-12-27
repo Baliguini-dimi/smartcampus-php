@@ -66,7 +66,7 @@ class SiteTest extends TestCase
     public function test_an_expired_school_is_read_only(): void
     {
         $school = $this->createSchool();
-        $school->update(['subscription_expires_on' => today()->subDay()]);
+        $school->update(['subscription_expires_on' => today()->subDays(config('billing.grace_days') + 1)]);
         $program = $this->inSchool($school, fn () => Program::first());
         $this->post("/ecole/{$school->slug}/preinscription", $this->form(['program_id' => $program->id]))->assertForbidden();
         $this->enter($this->createMember($school, Role::Registrar))->get('/espace')->assertOk();

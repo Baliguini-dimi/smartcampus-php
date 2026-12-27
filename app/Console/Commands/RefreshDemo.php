@@ -24,7 +24,9 @@ class RefreshDemo extends Command
     private const FAR = 36500;
 
     private const DAYS = [
-        'schools' => ['subscription_expires_on'],
+        'schools' => ['subscription_expires_on', 'trial_ends_on'],
+        'subscription_invoices' => ['issued_on'],
+        'subscription_payments' => ['covers_from', 'covers_until'],
         'academic_years' => ['starts_on', 'ends_on'],
         'semesters' => ['starts_on', 'ends_on'],
         'enrolments' => ['enrolled_on'],
@@ -37,6 +39,7 @@ class RefreshDemo extends Command
     ];
 
     private const MOMENTS = [
+        'subscription_payments' => ['paid_at', 'created_at'],
         'academic_years' => ['closed_at'],
         'semesters' => ['closed_at'],
         'student_files' => ['received_at'],
