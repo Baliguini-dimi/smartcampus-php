@@ -27,6 +27,15 @@ class SiteTest extends TestCase
         $this->get('/ecole/inconnue')->assertNotFound();
     }
 
+    public function test_the_numbers_and_the_text_are_readable_without_motion(): void
+    {
+        $school = $this->createSchool();
+        $this->createStudent($school);
+        $page = $this->get('/')->assertOk()->assertSee('data-slides', false)->getContent();
+        $this->assertMatchesRegularExpression('/data-count="1">\s*1\s*</', $page);
+        $this->assertStringNotContainsString('opacity: 0', $page);
+    }
+
     public function test_a_person_applies_to_the_right_school(): void
     {
         [$one, $two] = [$this->createSchool('Une'), $this->createSchool('Deux')];
