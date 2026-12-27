@@ -136,6 +136,15 @@ Réglages dans `config/billing.php`. Choix et limites : `docs/decisions/0003-abo
 - Paiement en ligne avec Jèko : 2 000 000 F au plus par opération. Au-dessus, 3 tranches ou virement.
 - Un paiement en double, d'un autre montant ou sur une facture annulée n'ouvre rien : il est marqué « À vérifier » pour la plateforme.
 
+## Ouverture d'une école (validé par Dem's le 27/12/2026)
+
+Choix et limites : `docs/decisions/0005-inscription-des-ecoles.md`.
+
+- En ligne : l'école est créée après la confirmation de l'adresse e-mail, avec 30 jours d'essai.
+- Sa page publique et ses préinscriptions ouvrent quand la plateforme valide l'école.
+- Une école ouverte par la plateforme est validée d'office.
+- Un changement de nom demande une nouvelle validation.
+
 ## Non vérifié
 
 - Directive UEMOA 03/2007 (citée par L et M, non lue), textes CAMES et REESAO (non lus) : aucune valeur n'en est tirée.

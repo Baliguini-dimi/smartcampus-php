@@ -6,7 +6,7 @@
                 @forelse ($schools as $row)
                     <tr><td><a href="{{ route('platform.schools.show', $row) }}" class="font-bold">{{ $row->name }}</a></td><td data-label="Ville">{{ $row->city ?? 'Non renseignée' }}</td><td data-label="Comptes" class="num">{{ $row->users_count }}</td>
                         <td data-label="Abonnement">{{ $row->subscription_expires_on?->format('d/m/Y') ?? 'Sans fin' }}</td>
-                        <td data-label="État">@if (! $row->is_active)<x-status tone="bad">Fermée</x-status>@elseif ($row->isOnTrial())<x-status tone="info">Essai</x-status>@elseif ($row->isInGrace())<x-status tone="warn">Délai en cours</x-status>@elseif ($row->isExpired())<x-status tone="warn">Abonnement terminé</x-status>@else<x-status tone="good">Ouverte</x-status>@endif</td></tr>
+                        <td data-label="État">@if (! $row->is_active)<x-status tone="bad">Fermée</x-status>@elseif ($row->isOnTrial())<x-status tone="info">Essai</x-status>@elseif ($row->isInGrace())<x-status tone="warn">Délai en cours</x-status>@elseif ($row->isExpired())<x-status tone="warn">Abonnement terminé</x-status>@else<x-status tone="good">Ouverte</x-status>@endif @unless ($row->is_verified)<x-status tone="warn">À vérifier</x-status>@endunless</td></tr>
                 @empty<tr><td>Aucune école.</td></tr>@endforelse
             </tbody>
         </table>

@@ -15,6 +15,7 @@ class ApplicationController extends Controller
     public function store(Request $request, CurrentSchool $current)
     {
         $school = $current->get();
+        abort_unless($school->is_verified, 404);
         $back = redirect()->to(route('public.school', $school).'#preinscription');
 
         // Hidden field: only a robot fills it. It gets the usual answer and nothing is saved.

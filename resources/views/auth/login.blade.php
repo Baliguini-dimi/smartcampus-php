@@ -17,5 +17,6 @@
         </form>
         <a href="{{ route('password.request') }}" class="mt-4 inline-flex min-h-11 items-center">Mot de passe oublié</a>
         <p class="hint">Pas de compte ? La scolarité de votre école le crée pour vous.</p>
+        <p class="hint">Vous dirigez une école ? <a href="{{ route('signup.create') }}" class="inline-flex min-h-11 items-center">Ouvrir une école, {{ config('billing.trial_days') }} jours d’essai</a></p>
     @endif
 </x-layouts.guest>

@@ -10,6 +10,7 @@ Route::middleware(['auth', 'two-factor', 'can:platform.view'])->prefix('platefor
     Route::middleware('can:platform.manage')->group(function () {
         Route::post('ecoles', [SchoolController::class, 'store'])->name('schools.store');
         Route::put('ecoles/{school}', [SchoolController::class, 'update'])->name('schools.update');
+        Route::post('ecoles/{school}/validation', [SchoolController::class, 'verify'])->name('schools.verify');
         Route::post('ecoles/{school}/factures/{invoice}/reglement', [SchoolController::class, 'settle'])->whereNumber('invoice')->name('invoices.settle');
     });
 });

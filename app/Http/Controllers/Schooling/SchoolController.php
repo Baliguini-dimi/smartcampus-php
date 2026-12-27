@@ -9,6 +9,8 @@ use App\Services\Schooling\Phone;
 use App\Support\CurrentSchool;
 use App\Support\Score;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class SchoolController extends Controller
@@ -46,8 +48,26 @@ class SchoolController extends Controller
             $data[$field] = ! empty($data[$field]) ? Phone::normalize($data[$field]) : null;
         }
 
-        $this->current->get()->update($data);
-        ActivityLog::record('school.update', 'Coordonnées et couleurs de l’école modifiées.');
+        $school = $this->current->get();
+        $school->fill($data);
+
+        // The platform approved a name. Capitals and accents may be corrected, another name is checked again.
+        $isRenamed = $school->is_verified && collect(['name', 'short_name'])
+            ->contains(fn (string $field) => Str::slug($school->getOriginal($field)) !== Str::slug($school->$field));
+
+        DB::transaction(function () use ($school, $isRenamed) {
+            if ($isRenamed) {
+                ActivityLog::record('platform.renamed', "Nom changé, à vérifier : {$school->getOriginal('name')} ({$school->getOriginal('short_name')}) devient {$school->name} ({$school->short_name})");
+                $school->is_verified = false;
+            }
+
+            $school->save();
+            ActivityLog::record('school.update', 'Coordonnées et couleurs de l’école modifiées.');
+        });
+
+        if ($isRenamed) {
+            return back()->with('success', 'Réglages enregistrés. Le nom a changé : la page publique est fermée jusqu’à sa vérification par SmartCampus.');
+        }
 
         return back()->with('success', 'Réglages enregistrés.');
     }
