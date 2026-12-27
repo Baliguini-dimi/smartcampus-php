@@ -1,6 +1,9 @@
 <x-layouts.app title="Étudiants">
     @can('students.manage')
-        <x-slot:actions><a href="{{ route('students.create') }}" class="btn btn-main">Inscrire un étudiant</a></x-slot:actions>
+        <x-slot:actions>
+            <a href="{{ route('students.create') }}" class="btn btn-main">Inscrire un étudiant</a>
+            @can('school.manage')<a href="{{ route('students.import') }}" class="btn btn-line">Importer</a>@endcan
+        </x-slot:actions>
     @endcan
 
     <form method="get" class="mb-6 grid gap-3 md:grid-cols-3">

@@ -54,7 +54,7 @@ class PaymentController extends Controller
             'enrolment' => $enrolment,
             'situation' => $accounts->situation($enrolment),
             'session' => $cash->current($request->user()),
-            'methods' => collect(PaymentMethod::cases())->mapWithKeys(fn ($method) => [$method->value => $method->label()])->all(),
+            'methods' => collect(PaymentMethod::atCounter())->mapWithKeys(fn ($method) => [$method->value => $method->label()])->all(),
             'token' => Str::random(40),
         ]);
     }
@@ -67,7 +67,7 @@ class PaymentController extends Controller
         $data = $request->validate([
             'enrolment_id' => ['required', 'integer', InSchool::exists('enrolments')],
             'amount' => ['required', 'integer', 'min:1', 'max:100000000'],
-            'method' => ['required', Rule::enum(PaymentMethod::class)],
+            'method' => ['required', Rule::enum(PaymentMethod::class)->only(PaymentMethod::atCounter())],
             'reference' => ['nullable', 'string', 'max:80', 'required_unless:method,'.PaymentMethod::Cash->value],
             'submission_token' => ['required', 'string', 'size:40', 'alpha_num'],
         ], ['reference.required_unless' => 'La référence est obligatoire pour un paiement hors espèces.'], ['amount' => 'montant', 'method' => 'moyen de paiement']);

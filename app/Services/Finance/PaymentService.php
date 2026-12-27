@@ -27,7 +27,7 @@ class PaymentService
 
             $enrolment = Enrolment::with(['student', 'instalments', 'payments'])->findOrFail($enrolment->id);
             $this->checkAmount($amount, $enrolment->balance());
-            $reference = $method === PaymentMethod::Cash ? null : trim((string) $reference);
+            $reference = $method->needsReference() ? trim((string) $reference) : null;
             $sequence = (int) Payment::max('receipt_sequence') + 1;
 
             $payment = (new Payment)->forceFill([

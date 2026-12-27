@@ -11,6 +11,7 @@
         "dompdf/dompdf": "^3.1",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
+        "openspout/openspout": "^5.18",
         "pragmarx/google2fa": "^9.1"
     },
     "require-dev": {
