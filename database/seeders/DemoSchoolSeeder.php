@@ -42,7 +42,7 @@ class DemoSchoolSeeder extends Seeder
         $this->school = School::create([
             'name' => 'Institut Supérieur des Palétuviers', 'short_name' => 'Palétuviers', 'slug' => 'paletuviers',
             'city' => 'Abidjan', 'address' => 'Quartier fictif, rue des Palétuviers', 'phone' => '+225 27 00 00 00 00', 'whatsapp' => '+225 07 00 00 00 00',
-            'email' => 'contact@example.test', 'subscription_expires_on' => $this->now->addYear(),
+            'email' => 'contact@example.test', 'subscription_expires_on' => $this->now->addDays(config('billing.trial_days')), 'trial_ends_on' => $this->now->addDays(config('billing.trial_days')),
             'description' => 'Un institut privé où l’on apprend l’informatique, la gestion, la logistique, l’agronomie et la communication, en petits groupes.',
         ]);
 

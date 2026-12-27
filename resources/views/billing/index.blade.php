@@ -39,7 +39,7 @@
                         @if ($methods)<x-field name="method" label="Moyen de paiement" :options="$methods" empty="Choisir" required />@endif
                         <button class="btn btn-main">Payer {{ $money($due) }}</button>
                     </form>
-                    <p class="hint">Vous payez sur la page sécurisée de {{ $provider }}. SmartCampus ne voit pas votre code secret.</p>
+                    <p class="hint">{{ $isTest ? 'Rien ne sera débité : la page suivante est un essai.' : "Vous payez sur la page sécurisée de $provider. SmartCampus ne voit pas votre code secret." }}</p>
                 @else<p>Le paiement en ligne n’est pas encore ouvert. Contactez SmartCampus pour payer par virement ou en espèces.</p>@endif
                 <div class="mt-4 flex flex-wrap gap-2">
                     <a href="{{ route('billing.document', $open) }}" class="btn btn-line btn-small">Facture PDF</a>
