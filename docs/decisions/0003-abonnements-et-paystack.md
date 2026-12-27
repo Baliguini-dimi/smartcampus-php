@@ -1,6 +1,6 @@
 # 0003. Abonnements des écoles et paiement avec Paystack
 
-Statut : acceptée par Dem's le 27 décembre 2026. Paiement en mode test seulement.
+Statut : acceptée par Dem's le 27 décembre 2026. Le choix de Paystack est remplacé par `0004-jeko.md` ; les règles d'abonnement restent valables.
 
 ## Contexte
 
@@ -33,10 +33,11 @@ Une clé de test est refusée en production : une fausse carte ouvrirait une vra
 
 Dans l'environnement du serveur, jamais dans le dépôt :
 
+- `BILLING_PROVIDER=paystack` : active Paystack à la place de Jèko.
 - `PAYSTACK_SECRET_KEY` : clé secrète, `sk_test_...` pour les essais.
 - `PAYSTACK_WEBHOOK_SECRET` : secret de signature, `whsec_...`. Sans lui, l'ancien en-tête signé avec la clé secrète est vérifié.
 
-Dans Paystack, l'adresse des messages est `https://<adresse du site>/paystack/messages`. Ne pas activer le report des frais sur le client : le montant reçu ne serait plus celui de la facture.
+Dans Paystack, l'adresse des messages est `https://<adresse du site>/paiements/messages`. Ne pas activer le report des frais sur le client : le montant reçu ne serait plus celui de la facture.
 
 Données transmises à Paystack : l'e-mail de la direction, le montant et la référence de la tentative.
 

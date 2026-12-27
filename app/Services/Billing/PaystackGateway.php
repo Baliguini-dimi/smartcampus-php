@@ -21,6 +21,21 @@ class PaystackGateway implements PaymentGateway
     /** Seconds between the signature and now. Paystack signs again each time it resends. */
     private const TOLERANCE = 300;
 
+    public function name(): string
+    {
+        return 'Paystack';
+    }
+
+    public function methods(): array
+    {
+        return [];
+    }
+
+    public function maximum(): ?int
+    {
+        return null;
+    }
+
     /** Test keys are refused in production: a fake card would open a real school. */
     public function isReady(): bool
     {
@@ -32,7 +47,7 @@ class PaystackGateway implements PaymentGateway
         return ! str_starts_with($this->key(), 'sk_live_');
     }
 
-    public function open(string $reference, int $amount, string $email, string $returnUrl): string
+    public function open(string $reference, int $amount, string $email, string $returnUrl, ?string $method = null): array
     {
         $answer = $this->ask(fn (PendingRequest $http) => $http->post('/transaction/initialize', [
             'reference' => $reference,
@@ -49,10 +64,10 @@ class PaystackGateway implements PaymentGateway
             throw new GatewayUnavailable('Paystack refused to open a payment: HTTP '.$answer->status());
         }
 
-        return $url;
+        return ['url' => $url, 'token' => null];
     }
 
-    public function find(string $reference): GatewayPayment
+    public function find(string $reference, ?string $token): GatewayPayment
     {
         $answer = $this->ask(fn (PendingRequest $http) => $http->get('/transaction/verify/'.rawurlencode($reference)));
 

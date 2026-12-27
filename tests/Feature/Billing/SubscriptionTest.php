@@ -30,7 +30,7 @@ class SubscriptionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['services.paystack.secret_key' => self::KEY, 'services.paystack.webhook_secret' => null]);
+        config(['billing.provider' => 'paystack', 'services.paystack.secret_key' => self::KEY, 'services.paystack.webhook_secret' => null]);
         Http::preventStrayRequests();
         Http::fake([
             'api.paystack.co/transaction/initialize' => fn () => Http::response(['status' => true, 'data' => ['authorization_url' => 'https://checkout.paystack.com/abc']]),
@@ -69,7 +69,7 @@ class SubscriptionTest extends TestCase
     {
         $body = json_encode(['event' => $event, 'data' => ['reference' => $reference]]);
 
-        return $this->call('POST', '/paystack/messages', server: [
+        return $this->call('POST', '/paiements/messages', server: [
             'CONTENT_TYPE' => 'application/json', 'HTTP_X_PAYSTACK_SIGNATURE' => $signature ?? hash_hmac('sha512', $body, self::KEY),
         ], content: $body);
     }
@@ -193,7 +193,7 @@ class SubscriptionTest extends TestCase
         $payment = $this->start($this->invoice());
         $this->message($payment->reference)->assertUnauthorized();
         $body = json_encode(['event' => 'charge.success', 'data' => ['reference' => $payment->reference]]);
-        $send = fn (int $time, string $secret) => $this->call('POST', '/paystack/messages', server: [
+        $send = fn (int $time, string $secret) => $this->call('POST', '/paiements/messages', server: [
             'CONTENT_TYPE' => 'application/json',
             'HTTP_PAYSTACK_SIGNATURE' => "t=$time,v1=whk_old:".str_repeat('0', 128).',v1=whk_new:'.hash_hmac('sha512', "$time.$body", $secret),
         ], content: $body);

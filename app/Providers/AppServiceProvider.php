@@ -4,6 +4,9 @@ namespace App\Providers;
 
 use App\Enums\Permission;
 use App\Models\User;
+use App\Services\Billing\JekoGateway;
+use App\Services\Billing\PaymentGateway;
+use App\Services\Billing\PaystackGateway;
 use App\Support\CurrentSchool;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(CurrentSchool::class);
+        $this->app->bind(PaymentGateway::class, fn ($app) => $app->make(match (config('billing.provider')) {
+            'jeko' => JekoGateway::class,
+            'paystack' => PaystackGateway::class,
+        }));
     }
 
     public function boot(): void

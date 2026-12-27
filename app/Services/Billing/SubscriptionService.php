@@ -77,7 +77,7 @@ class SubscriptionService
     }
 
     /** @return string|null address of the payment page, null when an earlier attempt turns out to be paid */
-    public function startOnline(SubscriptionInvoice $invoice, User $director): ?string
+    public function startOnline(SubscriptionInvoice $invoice, User $director, ?string $method = null): ?string
     {
         // Someone who paid without coming back must not pay again.
         if ($this->checkPending($invoice)) {
@@ -86,11 +86,20 @@ class SubscriptionService
 
         $payment = DB::transaction(function () use ($invoice) {
             SchoolLock::acquire();
+            $payment = $this->attempt(SubscriptionInvoice::with('payments')->findOrFail($invoice->id), SubscriptionMethod::Online);
 
-            return $this->attempt(SubscriptionInvoice::with('payments')->findOrFail($invoice->id), SubscriptionMethod::Online);
+            if ($this->gateway->maximum() !== null && $payment->amount > $this->gateway->maximum()) {
+                throw ValidationException::withMessages(['payment' => 'Ce montant dépasse la limite du paiement en ligne.']);
+            }
+
+            return $payment;
         });
 
-        return $this->gateway->open($payment->reference, $payment->amount, $director->email, route('billing.return'));
+        $page = $this->gateway->open($payment->reference, $payment->amount, $director->email, route('billing.return'), $method);
+        // Kept before the person leaves, otherwise their money could not be found again.
+        $payment->update(['provider_token' => $page['token']]);
+
+        return $page['url'];
     }
 
     /** Asks the provider about unfinished attempts. @return bool true when one of them is now paid */
@@ -110,7 +119,7 @@ class SubscriptionService
         }
 
         // Asked before the transaction, so that no row stays locked during a slow answer.
-        $answer = $this->gateway->find($payment->reference);
+        $answer = $this->gateway->find($payment->reference, $payment->provider_token);
 
         if (! $answer->isPaid) {
             return $payment;

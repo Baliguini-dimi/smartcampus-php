@@ -124,7 +124,7 @@ Aucun modèle officiel ivoirien trouvé. Champs réglables, à faire valider par
 
 ## Abonnement des écoles (validé par Dem's le 27/12/2026)
 
-Réglages dans `config/billing.php`. Choix et limites : `docs/decisions/0003-abonnements-et-paystack.md`.
+Réglages dans `config/billing.php`. Choix et limites : `docs/decisions/0003-abonnements-et-paystack.md` et `docs/decisions/0004-jeko.md`.
 
 - Prix : 2 500 F CFA par étudiant au statut « Inscrit » dans l'année en cours, pour 12 mois. Minimum : 100 étudiants, soit 250 000 F. Mise en service : 100 000 F sur la première facture payée.
 - École pilote : 1 500 F la première année payée. Le minimum de 100 étudiants donne alors 150 000 F.
@@ -133,6 +133,7 @@ Réglages dans `config/billing.php`. Choix et limites : `docs/decisions/0003-abo
 - Essai gratuit : 30 jours à l'ouverture d'une école. Payer pendant l'essai ne le raccourcit pas.
 - Après le dernier jour : 7 jours de délai, puis lecture seule. Aucune donnée n'est effacée, et la direction peut toujours payer.
 - Renouvellement possible 60 jours avant la fin. Après une période en lecture seule, la nouvelle période commence le jour du paiement.
+- Paiement en ligne avec Jèko : 2 000 000 F au plus par opération. Au-dessus, 3 tranches ou virement.
 - Un paiement en double, d'un autre montant ou sur une facture annulée n'ouvre rien : il est marqué « À vérifier » pour la plateforme.
 
 ## Non vérifié

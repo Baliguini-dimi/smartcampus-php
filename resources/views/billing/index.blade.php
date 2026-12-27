@@ -20,6 +20,7 @@
 
         @if ($open)
             @php($next = $open->nextPosition())
+            @php($due = $open->amounts()[$next])
             <section class="sheet">
                 <h2>Facture {{ $open->number }}</h2>
                 <ol class="mb-4 space-y-2">
@@ -31,9 +32,14 @@
                         </li>
                     @endforeach
                 </ol>
-                @if ($isOnline)
-                    <form method="post" action="{{ route('billing.pay', $open) }}">@csrf<button class="btn btn-main">Payer {{ $money($open->amounts()[$next]) }}</button></form>
-                    <p class="hint">Wave, Orange Money, MTN ou carte, sur la page sécurisée de Paystack. SmartCampus ne voit ni votre code ni votre carte.</p>
+                @if ($isOnline && $maximum !== null && $due > $maximum)
+                    <p>Le paiement en ligne est limité à {{ $money($maximum) }} par opération. {{ $open->instalments === 1 ? 'Annulez cette facture pour choisir 3 tranches, ou contactez' : 'Contactez' }} SmartCampus pour payer par virement.</p>
+                @elseif ($isOnline)
+                    <form method="post" action="{{ route('billing.pay', $open) }}" class="space-y-4">@csrf
+                        @if ($methods)<x-field name="method" label="Moyen de paiement" :options="$methods" empty="Choisir" required />@endif
+                        <button class="btn btn-main">Payer {{ $money($due) }}</button>
+                    </form>
+                    <p class="hint">Vous payez sur la page sécurisée de {{ $provider }}. SmartCampus ne voit pas votre code secret.</p>
                 @else<p>Le paiement en ligne n’est pas encore ouvert. Contactez SmartCampus pour payer par virement ou en espèces.</p>@endif
                 <div class="mt-4 flex flex-wrap gap-2">
                     <a href="{{ route('billing.document', $open) }}" class="btn btn-line btn-small">Facture PDF</a>
@@ -57,6 +63,7 @@
                 @if ($school->canRenew())
                     <form method="post" action="{{ route('billing.issue') }}" class="space-y-4">@csrf
                         <x-field name="instalments" label="Paiement" :options="[1 => 'En une fois, pour 12 mois', 3 => 'En 3 tranches, 4 mois chacune']" :value="1" required hint="Toutes les fonctions sont comprises. Le montant ne change plus une fois la facture créée." />
+                        @if ($isOnline && $maximum !== null && $quote['total'] > $maximum)<p class="hint">En une fois, ce montant dépasse la limite du paiement en ligne ({{ $money($maximum) }}). Choisissez 3 tranches, ou payez par virement.</p>@endif
                         <button class="btn btn-main">Créer la facture</button>
                     </form>
                     @if ($school->isOnTrial())<p class="hint">Payer maintenant ne raccourcit pas l’essai : l’année commence après son dernier jour.</p>@endif

@@ -2,6 +2,9 @@
 
 /** What a school pays to use SmartCampus. Amounts in F CFA, before any tax. See docs/decisions/0003. */
 return [
+    // Who collects the money: jeko or paystack. See docs/decisions/0004.
+    'provider' => env('BILLING_PROVIDER', 'jeko'),
+
     'student_price' => 2500,
     // First paid year of a pilot school.
     'pilot_price' => 1500,

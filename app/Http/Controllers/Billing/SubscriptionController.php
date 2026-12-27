@@ -35,6 +35,9 @@ class SubscriptionController extends Controller
             'invoices' => SubscriptionInvoice::with('payments')->latest('id')->paginate(10),
             'isOnline' => $this->gateway->isReady(),
             'isTest' => $this->gateway->isTest(),
+            'provider' => $this->gateway->name(),
+            'methods' => $this->gateway->methods(),
+            'maximum' => $this->gateway->maximum(),
         ]);
     }
 
@@ -55,8 +58,11 @@ class SubscriptionController extends Controller
 
     public function pay(Request $request, SubscriptionInvoice $invoice)
     {
+        $methods = array_keys($this->gateway->methods());
+        $data = $request->validate(['method' => $methods ? ['required', 'string', Rule::in($methods)] : ['exclude']]);
+
         try {
-            $url = $this->subscriptions->startOnline($invoice, $request->user());
+            $url = $this->subscriptions->startOnline($invoice, $request->user(), $data['method'] ?? null);
         } catch (GatewayUnavailable $exception) {
             report($exception);
 

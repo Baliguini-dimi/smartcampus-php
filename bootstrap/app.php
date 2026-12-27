@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         // Outside the web group: the payment provider has no session and no form token.
-        then: fn () => Route::post('paystack/messages', PaymentMessageController::class)->middleware('throttle:120,1')->name('billing.messages'),
+        then: fn () => Route::post('paiements/messages', PaymentMessageController::class)->middleware('throttle:120,1')->name('billing.messages'),
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
