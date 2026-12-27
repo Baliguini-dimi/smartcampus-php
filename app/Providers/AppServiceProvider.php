@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
@@ -52,6 +53,11 @@ class AppServiceProvider extends ServiceProvider
 
         // A whole neighbourhood can share one address on mobile networks.
         RateLimiter::for('applications', fn (Request $request) => Limit::perHour(20)->by($request->ip()));
+        // By address too: a stranger must not fill somebody's mailbox.
+        RateLimiter::for('signups', fn (Request $request) => [
+            Limit::perHour(10)->by('signup|'.$request->ip()),
+            Limit::perHour(3)->by('signup-email|'.sha1(is_string($email = $request->input('email')) ? Str::lower($email) : '')),
+        ]);
         RateLimiter::for('verification', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
     }
 }

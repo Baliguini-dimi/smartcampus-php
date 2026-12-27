@@ -26,12 +26,16 @@ class School extends Model
 
     protected $guarded = ['id'];
 
+    protected $attributes = ['is_verified' => true];
+
     protected $casts = [
         'settings' => 'array',
         'subscription_expires_on' => 'date',
         'trial_ends_on' => 'date',
         'is_pilot' => 'boolean',
         'is_active' => 'boolean',
+        // False: opened online, the public page waits for the platform.
+        'is_verified' => 'boolean',
     ];
 
     public function getRouteKeyName(): string

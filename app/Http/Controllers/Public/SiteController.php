@@ -19,7 +19,7 @@ class SiteController extends Controller
     /** The first open school is the front page. An installation without any school shows the sign-in page. */
     public function home()
     {
-        $school = School::where('is_active', true)->orderBy('id')->first();
+        $school = School::where('is_active', true)->where('is_verified', true)->orderBy('id')->first();
 
         if (! $school) {
             return redirect()->route('login');
@@ -32,7 +32,11 @@ class SiteController extends Controller
 
     public function show()
     {
-        return $this->page($this->current->get());
+        $school = $this->current->get();
+        // Opened online: nobody has checked that this school is what it says.
+        abort_unless($school->is_verified, 404);
+
+        return $this->page($school);
     }
 
     private function page(School $school)

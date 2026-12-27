@@ -9,6 +9,7 @@
         </header>
     </x-slot:banner>
     <div class="space-y-6">
+        @if ($steps)<x-first-steps :steps="$steps" :is-verified="$user->school->is_verified" />@endif
         @isset($figures)
             @php($icons = collect(\App\Support\Navigation::for($user))->pluck('icon', 'route'))
             <dl class="grid gap-3 sm:grid-cols-2 md:gap-5 xl:grid-cols-3">

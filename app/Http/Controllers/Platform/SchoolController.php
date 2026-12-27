@@ -12,12 +12,11 @@ use App\Models\Enrolment;
 use App\Models\Program;
 use App\Models\School;
 use App\Models\SubscriptionInvoice;
-use App\Models\User;
 use App\Services\Billing\SubscriptionService;
+use App\Services\SchoolOpening;
 use App\Support\CurrentSchool;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -27,7 +26,7 @@ class SchoolController extends Controller
     public function index(Request $request)
     {
         return view('platform.schools', [
-            'schools' => School::withCount('users')->orderBy('name')->paginate(25),
+            'schools' => School::withCount('users')->orderBy('is_verified')->orderBy('name')->paginate(25),
             'canManage' => $request->user()->hasPermission(Permission::ManagePlatform),
         ]);
     }
@@ -39,6 +38,8 @@ class SchoolController extends Controller
         return view('platform.school', [
             'record' => $school,
             'canManage' => $request->user()->hasPermission(Permission::ManagePlatform),
+            // To call the person who opened the school online, only until it is verified.
+            'contact' => $school->is_verified ? null : $school->users()->where('role', Role::Director)->oldest('id')->first(),
             'figures' => $current->during($school, fn () => [
                 'Filières' => Program::count(),
                 'Inscriptions de l’année' => Enrolment::whereIn('academic_year_id', AcademicYear::where('is_current', true)->select('id'))->count(),
@@ -49,7 +50,7 @@ class SchoolController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, SchoolOpening $opening)
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
@@ -60,27 +61,25 @@ class SchoolController extends Controller
             'director_name' => 'required|string|max:255',
             'director_email' => 'required|email|max:255|unique:users,email',
         ]);
-        $trialEnd = empty($data['subscription_expires_on']) ? today()->addDays(config('billing.trial_days')) : null;
-        $isPilot = $request->boolean('is_pilot');
         $password = Str::password(14, symbols: false);
-
-        $school = DB::transaction(function () use ($data, $password, $trialEnd, $isPilot) {
-            $base = Str::slug($data['name']) ?: 'ecole';
-            $school = School::create([
-                ...collect($data)->only('name', 'short_name', 'city'),
-                'subscription_expires_on' => $trialEnd ?? $data['subscription_expires_on'],
-                'trial_ends_on' => $trialEnd,
-                'is_pilot' => $isPilot,
-                'slug' => School::where('slug', $base)->exists() ? $base.'-'.Str::lower(Str::random(5)) : $base,
-            ]);
-            $director = new User(['name' => $data['director_name'], 'email' => $data['director_email'], 'password' => $password]);
-            $director->forceFill(['role' => Role::Director, 'school_id' => $school->id])->save();
-            ActivityLog::record('platform.created', "École créée : {$school->name}", $school->id);
-
-            return $school;
-        });
+        $school = $opening->open(
+            [...collect($data)->only('name', 'short_name', 'city'), 'is_pilot' => $request->boolean('is_pilot')],
+            ['name' => $data['director_name'], 'email' => $data['director_email'], 'password' => $password],
+            empty($data['subscription_expires_on']) ? null : Carbon::parse($data['subscription_expires_on']),
+        );
 
         return redirect()->route('platform.schools.show', $school)->with('password', $password)->with('success', 'École créée.');
+    }
+
+    /** Opens the public page of a school created online. */
+    public function verify(School $school)
+    {
+        if (! $school->is_verified) {
+            $school->update(['is_verified' => true]);
+            ActivityLog::record('platform.verified', "École vérifiée, page publique ouverte : {$school->name}", $school->id);
+        }
+
+        return back()->with('success', 'École validée. Sa page publique est ouverte.');
     }
 
     public function update(Request $request, School $school)
