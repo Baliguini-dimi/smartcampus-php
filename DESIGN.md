@@ -43,8 +43,16 @@ Conçu à 360 px. Zones tactiles d'au moins 44 px, barre de quatre accès en bas
 
 ## Mouvement
 
-GSAP sur les pages publiques seulement, chargé après le contenu, entrées de 0,45 s. Rien ne bouge si l'appareil demande moins d'animations ou économise les données.
+Choix de Dem's, le 27 décembre 2026 : le site public reprend les effets d'Eduka Home 3. Ils sont réécrits avec GSAP et CSS, sans son code. Les espaces de travail restent sans animation.
+
+- Accueil : trois photos en fondu avec un zoom lent, 6 secondes chacune, bouton pause. Titre, texte et boutons entrent l'un après l'autre.
+- Défilement : entrées de 0,8 s, en cascade. `data-enter="up|down|left|right"` donne la direction.
+- Chiffres : `data-count` les fait monter une fois, jusqu'à la vraie valeur. La photo derrière suit plus lentement (`data-drift`).
+- Survol : `zoom` agrandit la photo, `zoom-label` montre sa légende, `flip` tourne l'icône, `btn-fill` remplit le bouton.
+- Questions : `fold` ouvre la réponse en douceur. Un navigateur ancien l'ouvre d'un coup.
+- GSAP et les photos 2 et 3 sont chargés après la page. Le contenu est lisible sans eux.
+- Rien ne bouge si l'appareil demande moins d'animations, économise les données ou est en 2G.
 
 ## À éviter
 
-Dégradés, halos, ombres douces, carrousels, chapeau de diplômé, faux témoignages, faux chiffres, slogans vagues.
+Dégradés, halos, ombres douces, carrousels de contenu (seules les photos d'accueil défilent), chapeau de diplômé, faux témoignages, faux chiffres, slogans vagues.

@@ -72,6 +72,43 @@
 /* Large rounded picture with one square corner, like a page. */
 .page-corner { border-radius: var(--radius-page); border-bottom-left-radius: 0; overflow: hidden; }
 
+/* Public site. The caption of a photo appears with the pointer; its alternative text is always there. */
+.zoom { position: relative; }
+.zoom-label { position: absolute; inset: auto 0 0; padding: 0.75rem 1.25rem; background: var(--color-navy); color: var(--color-white); font-weight: 700; opacity: 0; transform: translateY(100%); }
+[data-icon][hidden], [data-slides-pause][hidden] { display: none; }
+.btn-fill { --rest: var(--brand-accent); --fill: var(--color-navy-light); --fill-text: var(--color-white); background-image: linear-gradient(var(--fill), var(--fill)); background-position: center; background-repeat: no-repeat; background-size: 0 100%; }
+.btn-fill-amber { --rest: var(--color-white); --fill: var(--brand-accent); --fill-text: var(--color-navy); }
+.btn-fill:hover { background-color: var(--rest); background-size: 101% 100%; color: var(--fill-text); }
+
+/* Motion of the public site, see DESIGN.md. The .still class is set by public.js when data is counted. */
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.still) {
+        .intro { animation: rise 0.8s var(--ease-chalk) both; }
+        .intro-down { animation: drop 0.8s var(--ease-chalk) both; }
+        .intro-2 { animation-delay: 0.15s; }
+        .intro-3 { animation-delay: 0.3s; }
+        .intro-4 { animation-delay: 0.45s; }
+        .intro-5 { animation-delay: 0.6s; }
+        .btn-fill { transition: background-size 0.35s var(--ease-chalk), color 0.2s; }
+        .zoom img { transition: scale 0.6s var(--ease-chalk); }
+        .zoom-label { transition: opacity 0.35s, transform 0.35s var(--ease-chalk); }
+        .flip .tile { transition: rotate 0.7s var(--ease-chalk); }
+        .fold { interpolate-size: allow-keywords; }
+        .fold::details-content { height: 0; overflow: clip; transition: height 0.35s var(--ease-chalk), content-visibility 0.35s allow-discrete; }
+        .fold[open]::details-content { height: auto; }
+
+        @media (hover: hover) {
+            .zoom:hover img, li:hover > .zoom img { scale: 1.08; }
+            .flip:hover .tile { rotate: y 360deg; }
+        }
+    }
+}
+@media (hover: hover) {
+    .zoom:hover .zoom-label { opacity: 1; transform: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-2.5rem); } }
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
