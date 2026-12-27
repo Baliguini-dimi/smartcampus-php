@@ -27,5 +27,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# Photos of real people: kept on this computer until everyone shown has agreed.
-/public/photos
+# Photos kept on this computer until the people shown and the photographers have agreed.
+/public/photos/ceremony.webp
+/public/photos/life-1.webp
+/public/photos/life-6.webp
