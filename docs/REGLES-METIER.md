@@ -143,6 +143,7 @@ Choix et limites : `docs/decisions/0005-inscription-des-ecoles.md`.
 - En ligne : l'école est créée après la confirmation de l'adresse e-mail, avec 30 jours d'essai.
 - Sa page publique et ses préinscriptions ouvrent quand la plateforme valide l'école.
 - Une école ouverte par la plateforme est validée d'office.
+- Un changement de nom demande une nouvelle validation.
 
 ## Non vérifié
 

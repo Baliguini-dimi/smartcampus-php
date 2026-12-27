@@ -30,6 +30,8 @@ class VerificationController extends Controller
         return view('public.verification', [
             'found' => true,
             'issuer' => $found->school->name,
+            // Anybody can open a school online: its papers prove nothing until the platform has checked it.
+            'isKnownSchool' => $found->school->is_verified,
             'isValid' => $document ? ! $document->revoked_at : ! $payment->cancelled_at,
             'kind' => $document ? (self::KINDS[$document->kind] ?? 'Document') : 'Reçu de paiement',
             'number' => $document ? $document->number : $payment->receipt_number,

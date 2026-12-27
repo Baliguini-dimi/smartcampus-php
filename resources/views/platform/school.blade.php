@@ -2,8 +2,8 @@
     @if (session('password'))<div class="mb-6 border-2 border-navy p-4"><p class="font-bold">Mot de passe provisoire de la direction, affiché une seule fois :</p><p class="mt-2 text-xl font-bold break-all">{{ session('password') }}</p></div>@endif
     @unless ($record->is_verified)
         <section class="sheet mb-6"><h2>École à vérifier</h2>
-            <p>Ouverte en ligne le {{ $record->created_at->format('d/m/Y') }}{{ $record->city ? ', '.$record->city : '' }}. Sa page publique est fermée. Appelez l’école au numéro que vous trouvez vous-même, pas seulement à celui-ci.</p>
-            @if ($contact)<dl class="mt-3 space-y-2"><div><dt class="text-sm">Direction</dt><dd class="font-bold">{{ $contact->name }}</dd></div><div><dt class="text-sm">E-mail confirmé</dt><dd class="font-bold break-all">{{ $contact->email }}</dd></div><div><dt class="text-sm">Téléphone</dt><dd class="font-bold">{{ $contact->phone ?? 'Non renseigné' }}</dd></div></dl>@endif
+            <p>Créée le {{ $record->created_at->format('d/m/Y') }}{{ $record->city ? ', '.$record->city : '' }}. Elle a été ouverte en ligne ou a changé de nom : sa page publique est fermée. Appelez l’école au numéro que vous trouvez vous-même, pas seulement à celui-ci.</p>
+            @if ($contact)<dl class="mt-3 space-y-2"><div><dt class="text-sm">Direction</dt><dd class="font-bold">{{ $contact->name }}</dd></div><div><dt class="text-sm">E-mail</dt><dd class="font-bold break-all">{{ $contact->email }}</dd></div><div><dt class="text-sm">Téléphone</dt><dd class="font-bold">{{ $contact->phone ?? 'Non renseigné' }}</dd></div></dl>@endif
             @if ($canManage)<form method="post" action="{{ route('platform.schools.verify', $record) }}" class="mt-4" data-confirm="Valider cette école ? Sa page publique et ses préinscriptions seront ouvertes.">@csrf<button class="btn btn-main">Valider l’école</button></form>@endif
         </section>
     @endunless

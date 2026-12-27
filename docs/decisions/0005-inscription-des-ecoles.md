@@ -23,6 +23,8 @@ Une direction ouvre seule son école sur `/ouvrir-une-ecole` et reçoit 30 jours
 - La page répond la même chose si l'adresse a déjà un compte. Seul son propriétaire l'apprend, par message.
 - Le message ne reprend aucun texte du formulaire.
 - 3 demandes par heure et par adresse, 10 par connexion Internet. Champ piège pour les robots.
+- Un document émis par une école non validée n'est pas déclaré authentique.
+- Une école qui change de nom repasse « À vérifier » et sa page publique se ferme. Corriger des majuscules ou des accents ne compte pas.
 - Les demandes expirées sont effacées à la demande suivante.
 - Fermé dans la démonstration, et sur un serveur où les messages sont seulement écrits dans un fichier (`MAIL_MAILER=log`) : personne ne recevrait le lien.
 
@@ -34,4 +36,3 @@ Une direction ouvre seule son école sur `/ouvrir-une-ecole` et reçoit 30 jours
 
 - Aucun service d'envoi n'est choisi. Sans lui, l'inscription reste fermée en ligne.
 - Une personne peut demander un autre essai avec une autre adresse. La plateforme le voit dans la liste.
-- La page de vérification des documents ne distingue pas encore une école non validée.

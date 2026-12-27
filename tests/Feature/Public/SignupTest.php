@@ -4,11 +4,13 @@ namespace Tests\Feature\Public;
 
 use App\Enums\Role;
 use App\Models\Application;
+use App\Models\IssuedDocument;
 use App\Models\Program;
 use App\Models\School;
 use App\Models\SchoolSignup;
 use App\Models\User;
 use App\Notifications\ConfirmSchoolSignup;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\Concerns\CreatesSchool;
@@ -195,5 +197,46 @@ class SignupTest extends TestCase
         $html = (string) (new ConfirmSchoolSignup($url))->toMail(new \stdClass)->render();
         $this->assertStringContainsString($url, $html);
         $this->assertStringNotContainsString('Gagnez', $html);
+        $reset = (string) (new ResetPassword('jeton'))->toMail(User::factory()->create(['role' => Role::Support, 'school_id' => null]))->render();
+        foreach ([$html, $reset] as $message) {
+            $this->assertStringContainsString('ne fonctionne pas, copiez cette adresse', $message);
+            $this->assertStringContainsString('Tous droits réservés', $message);
+            $this->assertDoesNotMatchRegularExpression('/trouble clicking|Regards|Hello|You are|rights reserved|did not/', $message);
+        }
+    }
+
+    public function test_the_papers_of_an_unverified_school_prove_nothing(): void
+    {
+        $school = $this->createSchool();
+        $student = $this->createStudent($school);
+        $document = $this->inSchool($school, fn () => IssuedDocument::create(['student_id' => $student->id, 'kind' => 'certificate', 'number' => 'C-1', 'code' => 'codeabcdefghijklmnop', 'snapshot' => []]));
+        $page = '/verifier/codeabcdefghijklmnop';
+        $this->get($page)->assertOk()->assertSee('Document authentique');
+
+        $school->update(['is_verified' => false]);
+        $this->get($page)->assertOk()->assertSee('École non vérifiée')->assertDontSee('authentique')->assertDontSee('toujours valable');
+        $this->inSchool($school, fn () => $document->update(['revoked_at' => now()]));
+        $this->get($page)->assertSee('Document annulé');
+    }
+
+    public function test_another_name_must_be_checked_again(): void
+    {
+        $school = $this->createSchool('École Test');
+        $form = ['name' => 'École Test', 'short_name' => 'École Test', 'primary_color' => '#0B2B4F', 'accent_color' => '#FFB347'];
+        $this->enter($this->createMember($school, Role::Director));
+
+        $this->put('/espace/reglages', ['name' => 'ECOLE TEST', 'city' => 'Man'] + $form)->assertSessionHasNoErrors();
+        $this->assertTrue($school->fresh()->is_verified);
+        $this->get("/ecole/{$school->slug}")->assertOk();
+
+        $this->put('/espace/reglages', ['short_name' => 'Grande École'] + $form)->assertSessionHas('success', fn (string $message) => str_contains($message, 'vérification'));
+        $this->assertFalse($school->fresh()->is_verified);
+        $this->get("/ecole/{$school->slug}")->assertNotFound();
+        // Coming back to the first name does not approve the school again.
+        $this->put('/espace/reglages', $form);
+        $this->assertFalse($school->fresh()->is_verified);
+
+        $this->switchTo(User::factory()->create(['role' => Role::PlatformAdmin, 'school_id' => null]));
+        $this->get("/plateforme/ecoles/{$school->slug}")->assertSee('Grande École')->assertSee('Valider l’école');
     }
 }
