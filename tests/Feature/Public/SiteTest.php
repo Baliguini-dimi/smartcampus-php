@@ -19,11 +19,10 @@ class SiteTest extends TestCase
         return array_replace(['last_name' => 'N’Dri', 'first_names' => 'Aya Grâce', 'phone' => '07 00 00 00 00', 'consent' => '1'], $changes);
     }
 
-    public function test_the_front_page_is_the_first_school_or_the_sign_in_page(): void
+    public function test_each_school_has_its_page_at_its_address(): void
     {
-        $this->get('/')->assertRedirect('/login');
         $this->createSchool('Une');
-        $this->get('/')->assertOk()->assertSee('Une')->assertSee('Informatique');
+        $this->get('/ecole/une')->assertOk()->assertSee('Une')->assertSee('Informatique');
         $this->get('/ecole/inconnue')->assertNotFound();
     }
 
@@ -31,7 +30,7 @@ class SiteTest extends TestCase
     {
         $school = $this->createSchool();
         $this->createStudent($school);
-        $page = $this->get('/')->assertOk()->assertSee('data-slides', false)->getContent();
+        $page = $this->get("/ecole/{$school->slug}")->assertOk()->assertSee('data-slides', false)->getContent();
         $this->assertMatchesRegularExpression('/data-count="1">\s*1\s*</', $page);
         $this->assertStringNotContainsString('opacity: 0', $page);
     }

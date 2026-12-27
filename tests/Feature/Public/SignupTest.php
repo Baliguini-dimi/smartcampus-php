@@ -158,7 +158,7 @@ class SignupTest extends TestCase
         $program = $this->inSchool($school, fn () => Program::create(['name' => 'Gestion', 'code' => 'G', 'cycle' => 'bts', 'is_open' => true]));
         $application = ['program_id' => $program->id, 'last_name' => 'Koffi', 'first_names' => 'Awa', 'phone' => '07 00 00 00 00', 'consent' => '1'];
         $page = "/ecole/{$school->slug}";
-        $this->get('/')->assertRedirect('/login');
+        $this->get('/')->assertOk()->assertDontSee($school->name);
         $this->get($page)->assertNotFound();
         $this->post("$page/preinscription", $application)->assertNotFound();
         $this->assertSame(0, Application::withoutGlobalScope('school')->count());

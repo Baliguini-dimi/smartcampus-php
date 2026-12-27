@@ -7,6 +7,8 @@
 
 Les noms sont tirés au hasard dans des listes, les adresses se terminent par `example.test` et les numéros sont remplis de zéros.
 
+L'adresse `/` présente SmartCampus. Le site de l'école fictive est à `/ecole/paletuviers`.
+
 ## Comptes
 
 La page de connexion montre un bouton par métier, sans mot de passe. Il n'y a pas de compte de plateforme.

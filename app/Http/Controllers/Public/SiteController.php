@@ -16,18 +16,18 @@ class SiteController extends Controller
 {
     public function __construct(private CurrentSchool $current) {}
 
-    /** The first open school is the front page. An installation without any school shows the sign-in page. */
+    /** What SmartCampus is and what it costs. Each school keeps its own page at its own address. */
     public function home()
     {
-        $school = School::where('is_active', true)->where('is_verified', true)->orderBy('id')->first();
-
-        if (! $school) {
-            return redirect()->route('login');
-        }
-
-        $this->current->set($school);
-
-        return $this->page($school);
+        return view('public.product', [
+            // The invented school shows what a school receives. A real one is never used as an example.
+            'example' => config('app.demo') ? School::where('is_active', true)->where('is_verified', true)->orderBy('id')->first() : null,
+            'prices' => [
+                'student' => config('billing.student_price'),
+                'minimum' => config('billing.minimum_students'),
+                'setup' => config('billing.setup_fee'),
+            ],
+        ]);
     }
 
     public function show()

@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import grades from './grades';
 import attendance from './attendance';
+import pricing from './pricing';
 import { forgetDrafts } from './drafts';
 
 // Page data is written as JSON in the page, so no inline script is needed.
@@ -8,6 +9,7 @@ const read = (id) => JSON.parse(document.getElementById(id).textContent);
 
 Alpine.data('grades', () => grades(read('page-data')));
 Alpine.data('attendance', () => attendance(read('page-data')));
+Alpine.data('pricing', () => pricing(read('page-data')));
 Alpine.data('menu', () => ({ open: false }));
 
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
